@@ -163,8 +163,24 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
           onClear={() => setDeparture(null)}
         />
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Starts (optional)" type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
-          <Field label="Ends (optional)" type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
+          <div className="min-w-0">
+            <Field
+              label="Starts (optional)"
+              type="date"
+              className="block w-full min-w-0 max-w-full appearance-none"
+              value={startDate}
+              onChange={(event) => setStartDate(event.target.value)}
+            />
+          </div>
+          <div className="min-w-0">
+            <Field
+              label="Ends (optional)"
+              type="date"
+              className="block w-full min-w-0 max-w-full appearance-none"
+              value={endDate}
+              onChange={(event) => setEndDate(event.target.value)}
+            />
+          </div>
         </div>
         {dateError && <ErrorText>{dateError}</ErrorText>}
         {error && <ErrorText>{error}</ErrorText>}

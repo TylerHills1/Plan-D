@@ -119,7 +119,7 @@ export const api = {
 
   geocode: (query: string) =>
     request<{ results: GeocodeResult[]; cached: boolean }>(`/geocode?q=${encodeURIComponent(query)}`).then(
-      (res) => res.results,
+      (res) => (Array.isArray(res?.results) ? res.results : []),
     ),
 
   createPlace: (body: {

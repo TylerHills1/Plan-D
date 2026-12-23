@@ -77,11 +77,19 @@ export async function searchNominatim(env: Env, query: string): Promise<GeocodeR
   url.searchParams.set('addressdetails', '1');
   url.searchParams.set('accept-language', 'en');
 
-  const res = await fetch(url, {
-    headers: { 'User-Agent': env.GEOCODE_USER_AGENT, Accept: 'application/json' },
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: { 'User-Agent': env.GEOCODE_USER_AGENT, Accept: 'application/json' },
+    });
+  } catch {
+    throw new ApiError(502, 'geocode_unavailable', 'Place search is unavailable right now');
+  }
   if (!res.ok) throw new ApiError(502, 'geocode_unavailable', 'Place search is unavailable right now');
 
-  const items = (await res.json()) as NominatimItem[];
-  return items.map(toGeocodeResult).filter((result): result is GeocodeResult => result !== null);
+  const items: unknown = await res.json().catch(() => null);
+  if (!Array.isArray(items)) throw new ApiError(502, 'geocode_unavailable', 'Place search is unavailable right now');
+  return (items as NominatimItem[])
+    .map(toGeocodeResult)
+    .filter((result): result is GeocodeResult => result !== null);
 }

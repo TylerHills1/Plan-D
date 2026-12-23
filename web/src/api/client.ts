@@ -2,6 +2,7 @@ import type { ApiErrorBody } from '@plan-d/shared';
 import { getSession, setSession } from '../lib/session';
 
 const GENERIC_ERROR = 'Something went wrong. Try again.';
+const UNREACHABLE_ERROR = "Can't reach PLAN-D right now. Check your connection and try again.";
 const BASE_URL = import.meta.env.VITE_API_BASE ?? '';
 
 export class ApiError extends Error {
@@ -26,11 +27,16 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   if (session) headers.Authorization = `Bearer ${session.token}`;
 
-  const res = await fetch(`${BASE_URL}/api/v1${path}`, {
-    method: options.method ?? 'GET',
-    headers,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${BASE_URL}/api/v1${path}`, {
+      method: options.method ?? 'GET',
+      headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+  } catch {
+    throw new ApiError(0, 'network', UNREACHABLE_ERROR);
+  }
   const data: unknown = res.status === 204 ? null : await res.json().catch(() => null);
 
   if (!res.ok) {
