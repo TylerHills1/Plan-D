@@ -1,0 +1,19 @@
+{
+  "name": "plan-d",
+  "private": true,
+  "workspaces": [
+    "web",
+    "api",
+    "packages/shared"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w @plan-d/shared && npm run build -w @plan-d/api && npm run build -w @plan-d/web",
+    "test": "npm run test -w @plan-d/shared && npm run test -w @plan-d/api"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

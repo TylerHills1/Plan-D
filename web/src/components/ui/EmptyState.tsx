@@ -1,0 +1,30 @@
+import type { ReactNode } from 'react';
+
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  className = '',
+}: {
+  icon?: ReactNode;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`flex flex-col items-center rounded-[22px] border border-dashed border-line bg-canvas/60 px-5 py-6 text-center ${className}`}
+    >
+      {icon && (
+        <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-terracotta/15 bg-terracotta-soft text-terracotta">
+          {icon}
+        </span>
+      )}
+      <p className="text-sm font-bold tracking-[-0.01em] text-ink">{title}</p>
+      {description && <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted">{description}</p>}
+      {action && <div className="mt-3">{action}</div>}
+    </div>
+  );
+}

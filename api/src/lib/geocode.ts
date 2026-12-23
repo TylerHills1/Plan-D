@@ -1,0 +1,87 @@
+import type { Bbox, GeocodeResult, PlaceLevel } from '@plan-d/shared';
+import type { Env } from '../env';
+import { ApiError } from './errors';
+
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+export const GEOCODE_CACHE_SECONDS = 60 * 60 * 24 * 30;
+
+interface NominatimItem {
+  lat: string;
+  lon: string;
+  /** [south, north, west, east] as strings. */
+  boundingbox: [string, string, string, string];
+  display_name: string;
+  name?: string;
+  namedetails?: Record<string, string>;
+  addresstype?: string;
+  type?: string;
+  address?: { country_code?: string };
+  osm_type: string;
+  osm_id: number;
+}
+
+const COUNTRY = new Set(['country']);
+const REGION = new Set(['state', 'region', 'province', 'county', 'territory']);
+const CITY = new Set(['city', 'town', 'village', 'municipality', 'hamlet', 'suburb', 'locality']);
+
+function levelFor(item: NominatimItem): PlaceLevel {
+  const kind = item.addresstype ?? item.type ?? '';
+  if (COUNTRY.has(kind)) return 'country';
+  if (REGION.has(kind)) return 'region';
+  if (CITY.has(kind)) return 'city';
+  return 'venue';
+}
+
+/** True when the text uses only Latin letters (incl. accents), digits, basic punctuation and spaces. */
+function isLatin(text: string): boolean {
+  return /^[\u0000-\u024F\u1E00-\u1EFF\u2000-\u206F\s]+$/.test(text);
+}
+
+/** Returns null for items with unusable coordinates. */
+export function toGeocodeResult(item: NominatimItem): GeocodeResult | null {
+  const lat = Number(item.lat);
+  const lng = Number(item.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+  const [south, north, west, east] = item.boundingbox.map(Number) as [number, number, number, number];
+  const bbox: Bbox | null =
+    [south, north, west, east].every(Number.isFinite) && west < east && south < north
+      ? [west, south, east, north]
+      : null;
+
+  const native = item.namedetails?.name ?? item.name;
+  const displayFirst = item.display_name.split(',')[0]?.trim() || item.display_name;
+  const english =
+    item.namedetails?.['name:en'] || (item.name && isLatin(item.name) ? item.name : '') || displayFirst;
+  const countryCode = item.address?.country_code?.toUpperCase();
+
+  return {
+    name: english,
+    ...(native && native !== english ? { localName: native } : {}),
+    ...(countryCode ? { countryCode } : {}),
+    displayName: item.display_name,
+    level: levelFor(item),
+    lat,
+    lng,
+    bbox,
+    providerRef: `${item.osm_type}:${item.osm_id}`,
+  };
+}
+
+export async function searchNominatim(env: Env, query: string): Promise<GeocodeResult[]> {
+  const url = new URL(NOMINATIM_URL);
+  url.searchParams.set('q', query);
+  url.searchParams.set('format', 'jsonv2');
+  url.searchParams.set('limit', '8');
+  url.searchParams.set('namedetails', '1');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('accept-language', 'en');
+
+  const res = await fetch(url, {
+    headers: { 'User-Agent': env.GEOCODE_USER_AGENT, Accept: 'application/json' },
+  });
+  if (!res.ok) throw new ApiError(502, 'geocode_unavailable', 'Place search is unavailable right now');
+
+  const items = (await res.json()) as NominatimItem[];
+  return items.map(toGeocodeResult).filter((result): result is GeocodeResult => result !== null);
+}

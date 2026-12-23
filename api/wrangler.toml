@@ -1,0 +1,19 @@
+name = "plan-d-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-15"
+
+[vars]
+# Nominatim requires an identifying User-Agent with a contact address. Replace the placeholder before deploying.
+GEOCODE_USER_AGENT = "plan-d/0.1 (contact: Tylerhills101@gmail.com)"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plan-d"
+# Placeholder for local development. Replace with the real ID when the remote D1 database is created.
+database_id = "48d7ca5b-1ea2-4e65-b904-af32ab6a1909"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "KV"
+# Placeholder for local development. Replace with the real ID when the remote KV namespace is created.
+id = "5cd32194134049ec8c52f6a99bb9bf3d"
