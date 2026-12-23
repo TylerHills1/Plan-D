@@ -167,7 +167,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
             <Field
               label="Starts (optional)"
               type="date"
-              className="block w-full min-w-0 max-w-full appearance-none"
+              className="block w-full min-w-0 max-w-full min-h-[44px] text-base text-ink"
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
             />
@@ -176,7 +176,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
             <Field
               label="Ends (optional)"
               type="date"
-              className="block w-full min-w-0 max-w-full appearance-none"
+              className="block w-full min-w-0 max-w-full min-h-[44px] text-base text-ink"
               value={endDate}
               onChange={(event) => setEndDate(event.target.value)}
             />

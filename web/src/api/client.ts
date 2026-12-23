@@ -3,6 +3,7 @@ import { getSession, setSession } from '../lib/session';
 
 const GENERIC_ERROR = 'Something went wrong. Try again.';
 const UNREACHABLE_ERROR = "Can't reach PLAN-D right now. Check your connection and try again.";
+const UNEXPECTED_RESPONSE_ERROR = 'Unexpected response from API server — check VITE_API_URL configuration';
 const BASE_URL = import.meta.env.VITE_API_BASE ?? '';
 
 export class ApiError extends Error {
@@ -37,13 +38,15 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   } catch {
     throw new ApiError(0, 'network', UNREACHABLE_ERROR);
   }
-  const data: unknown = res.status === 204 ? null : await res.json().catch(() => null);
+  const isEmpty = res.status === 204;
+  const data: unknown = isEmpty ? null : await res.json().catch(() => undefined);
 
   if (!res.ok) {
     if (res.status === 401 && session) setSession(null);
-    const error = (data as ApiErrorBody | null)?.error;
+    const error = (data as ApiErrorBody | null | undefined)?.error;
     throw new ApiError(res.status, error?.code ?? 'error', error?.message ?? GENERIC_ERROR);
   }
+  if (data === undefined) throw new Error(UNEXPECTED_RESPONSE_ERROR);
   return data as T;
 }
 
