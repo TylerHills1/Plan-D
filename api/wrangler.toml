@@ -3,6 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2025-09-15"
 
 [vars]
+APP_ORIGIN = "https://plan-d.pages.dev"
 # Nominatim requires an identifying User-Agent with a contact address. Replace the placeholder before deploying.
 GEOCODE_USER_AGENT = "plan-d/0.1 (contact: Tylerhills101@gmail.com)"
 
