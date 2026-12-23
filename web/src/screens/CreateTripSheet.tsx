@@ -127,7 +127,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
       <form className="flex flex-col gap-4" onSubmit={submit}>
         <Field
           label="Trip name"
-          placeholder="Japan, boys trip"
+          placeholder="e.g. Summer Europe, Ski Trip, Weekend Away"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           autoFocus
