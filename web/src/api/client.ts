@@ -3,8 +3,8 @@ import { getSession, setSession } from '../lib/session';
 
 const GENERIC_ERROR = 'Something went wrong. Try again.';
 const UNREACHABLE_ERROR = "Can't reach PLAN-D right now. Check your connection and try again.";
-const UNEXPECTED_RESPONSE_ERROR = 'Unexpected response from API server — check VITE_API_URL configuration';
-const BASE_URL = import.meta.env.VITE_API_BASE ?? '';
+const UNEXPECTED_RESPONSE_ERROR = 'Unexpected response from API server — check VITE_API_BASE configuration';
+const BASE_URL = import.meta.env.VITE_API_BASE || import.meta.env.VITE_API_URL || '';
 
 export class ApiError extends Error {
   readonly status: number;
