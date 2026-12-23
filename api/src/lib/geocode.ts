@@ -1,6 +1,7 @@
 import type { Bbox, GeocodeResult, PlaceLevel } from '@plan-d/shared';
 import type { Env } from '../env';
 import { ApiError } from './errors';
+import { searchPhoton } from './photon';
 
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 export const GEOCODE_CACHE_SECONDS = 60 * 60 * 24 * 30;
@@ -92,4 +93,23 @@ export async function searchNominatim(env: Env, query: string): Promise<GeocodeR
   return (items as NominatimItem[])
     .map(toGeocodeResult)
     .filter((result): result is GeocodeResult => result !== null);
+}
+
+/** Nominatim first; Photon when Nominatim is blocked, rate-limited, or returns nothing. */
+export async function searchGeocoder(env: Env, query: string): Promise<GeocodeResult[]> {
+  let nominatimError: unknown = null;
+  try {
+    const results = await searchNominatim(env, query);
+    if (results.length > 0) return results;
+  } catch (err) {
+    nominatimError = err;
+  }
+
+  try {
+    return await searchPhoton(env, query);
+  } catch (photonError) {
+    if (nominatimError) throw nominatimError;
+    if (photonError instanceof ApiError) return [];
+    throw photonError;
+  }
 }
