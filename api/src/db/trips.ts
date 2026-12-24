@@ -8,6 +8,7 @@ export interface TripRow {
   start_date: string | null;
   end_date: string | null;
   initial_bbox: string | null;
+  starting_place_id: string | null;
   approval_threshold_type: ThresholdType;
   approval_threshold_value: number | null;
   created_at: string;
@@ -26,6 +27,7 @@ const COLUMNS = [
   'start_date',
   'end_date',
   'initial_bbox',
+  'starting_place_id',
   'approval_threshold_type',
   'approval_threshold_value',
   'created_at',
@@ -44,6 +46,7 @@ export function insertTripStatement(db: D1Database, row: TripRow): D1PreparedSta
       row.start_date,
       row.end_date,
       row.initial_bbox,
+      row.starting_place_id,
       row.approval_threshold_type,
       row.approval_threshold_value,
       row.created_at,
@@ -55,7 +58,7 @@ export function updateTripStatement(db: D1Database, row: TripRow): D1PreparedSta
   return db
     .prepare(
       `UPDATE trips SET title = ?, status = ?, start_date = ?, end_date = ?, initial_bbox = ?,
-         approval_threshold_type = ?, approval_threshold_value = ?, updated_at = ?
+         starting_place_id = ?, approval_threshold_type = ?, approval_threshold_value = ?, updated_at = ?
        WHERE id = ?`,
     )
     .bind(
@@ -64,6 +67,7 @@ export function updateTripStatement(db: D1Database, row: TripRow): D1PreparedSta
       row.start_date,
       row.end_date,
       row.initial_bbox,
+      row.starting_place_id,
       row.approval_threshold_type,
       row.approval_threshold_value,
       row.updated_at,

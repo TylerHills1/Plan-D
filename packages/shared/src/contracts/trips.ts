@@ -9,6 +9,7 @@ export interface TripView {
   startDate: string | null;
   endDate: string | null;
   initialBbox: Bbox | null;
+  startingPlaceId: string | null;
   threshold: Threshold;
 }
 

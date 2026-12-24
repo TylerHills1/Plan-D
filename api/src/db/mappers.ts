@@ -54,6 +54,7 @@ export function toTripView(row: TripRow): TripView {
     startDate: row.start_date,
     endDate: row.end_date,
     initialBbox: toBbox(row.initial_bbox),
+    startingPlaceId: row.starting_place_id,
     threshold: toThreshold(row),
   };
 }

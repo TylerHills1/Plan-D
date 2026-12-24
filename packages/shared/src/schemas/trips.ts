@@ -6,6 +6,7 @@ export const createTripSchema = z.object({
   startDate: isoDateSchema.nullable().optional(),
   endDate: isoDateSchema.nullable().optional(),
   initialBbox: bboxSchema.optional(),
+  startingPlaceId: z.string().min(1).max(64).optional(),
 });
 
 /** Without a session, `displayName` is required to create the creator's user. */
@@ -25,6 +26,7 @@ export const updateTripSchema = z
     startDate: isoDateSchema.nullable().optional(),
     endDate: isoDateSchema.nullable().optional(),
     initialBbox: bboxSchema.nullable().optional(),
+    startingPlaceId: z.string().min(1).max(64).nullable().optional(),
     threshold: thresholdSchema.optional(),
   })
   .refine((body) => Object.keys(body).length > 0, { message: 'No fields to update' });

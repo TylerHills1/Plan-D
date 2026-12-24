@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { pointBbox, tripDateOrderError, type GeocodeResult } from '@plan-d/shared';
+import { frameInitialBbox, tripDateOrderError, type GeocodeResult } from '@plan-d/shared';
 import { api } from '../api/endpoints';
 import { messageOf } from '../api/client';
 import { setSession, useSession } from '../lib/session';
@@ -51,19 +51,6 @@ function PlacePicker({ label, placeholder, value, onPick, onClear }: PlacePicker
   );
 }
 
-const OVERSIZED_DESTINATION_BBOX_DEGREES = 2.5;
-const DESTINATION_FRAME_RADIUS_DEGREES = 0.25;
-
-/** Administrative boundaries can include far-off islands; frame the city centre instead. */
-function initialBboxFor(destination: GeocodeResult): [number, number, number, number] {
-  const bbox = destination.bbox;
-  const oversized =
-    !bbox ||
-    bbox[2] - bbox[0] > OVERSIZED_DESTINATION_BBOX_DEGREES ||
-    bbox[3] - bbox[1] > OVERSIZED_DESTINATION_BBOX_DEGREES;
-  return oversized ? pointBbox(destination.lat, destination.lng, DESTINATION_FRAME_RADIUS_DEGREES) : bbox;
-}
-
 export function CreateTripSheet({ onClose }: { onClose: () => void }) {
   const session = useSession();
   const [title, setTitle] = useState('');
@@ -95,13 +82,14 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
         ...(startDate ? { startDate } : {}),
         ...(endDate ? { endDate } : {}),
         ...(destinationPlace ? { startingPlaceId: destinationPlace.id } : {}),
-        ...(destination ? { initialBbox: initialBboxFor(destination) } : {}),
+        ...(destination ? { initialBbox: frameInitialBbox(destination) } : {}),
       });
       if (res.session) setSession(res.session);
 
       try {
         if (destination && !destinationPlace) {
           destinationPlace = await savePlaceFromGeocode(destination);
+          await api.updateTrip(res.trip.id, { startingPlaceId: destinationPlace.id });
         }
         const departurePlace = departure ? await savePlaceFromGeocode(departure) : null;
         const travel: { departurePlaceId?: string; arrivalPlaceId?: string } = {};

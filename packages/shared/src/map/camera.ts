@@ -1,4 +1,4 @@
-import type { Bbox } from '../types';
+import type { Bbox, PlaceLevel } from '../types';
 
 export interface MapDestination {
   id: string;
@@ -32,6 +32,30 @@ export function frameBbox(bbox: Bbox | null, lat: number, lng: number): Bbox {
   const [west, south, east, north] = bbox;
   const oversized = east - west > OVERSIZED_BBOX_DEGREES || north - south > OVERSIZED_BBOX_DEGREES;
   return oversized ? pointBbox(lat, lng, LOCAL_REGION_RADIUS_DEGREES) : bbox;
+}
+
+/** Country bboxes spanning more than this on either axis include overseas territory. */
+export const COUNTRY_MAX_SPAN_DEGREES = 20;
+/** Half-width of the box used around a country centre when its bbox is too wide. */
+export const COUNTRY_FRAME_HALF_SPAN_DEGREES = 10;
+
+/**
+ * Initial framing for a holiday destination. Countries keep their bbox, clamped to a 20° box
+ * around the centre when overseas territory stretches it. Cities and regions use the local box.
+ */
+export function frameInitialBbox(place: {
+  level: PlaceLevel;
+  lat: number;
+  lng: number;
+  bbox: Bbox | null;
+}): Bbox {
+  if (place.level !== 'country') return frameBbox(place.bbox, place.lat, place.lng);
+  const bbox = place.bbox;
+  if (bbox && bbox[2] - bbox[0] <= COUNTRY_MAX_SPAN_DEGREES && bbox[3] - bbox[1] <= COUNTRY_MAX_SPAN_DEGREES) {
+    return bbox;
+  }
+  const half = COUNTRY_FRAME_HALF_SPAN_DEGREES;
+  return [place.lng - half, place.lat - half, place.lng + half, place.lat + half];
 }
 
 export function unionBbox(boxes: Bbox[]): Bbox | null {

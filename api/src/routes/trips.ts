@@ -53,6 +53,7 @@ tripRoutes.post('/trips', async (c) => {
     start_date: body.startDate ?? null,
     end_date: body.endDate ?? null,
     initial_bbox: body.initialBbox ? JSON.stringify(body.initialBbox) : null,
+    starting_place_id: body.startingPlaceId ?? null,
     approval_threshold_type: 'majority',
     approval_threshold_value: null,
     created_at: at,

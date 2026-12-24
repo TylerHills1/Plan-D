@@ -22,6 +22,8 @@ export function applyTripUpdate(row: TripRow, body: UpdateTripBody, updatedAt: s
         : body.initialBbox === null
           ? null
           : JSON.stringify(body.initialBbox),
+    starting_place_id:
+      body.startingPlaceId === undefined ? row.starting_place_id : body.startingPlaceId,
     approval_threshold_type: threshold ? threshold.type : row.approval_threshold_type,
     approval_threshold_value: threshold
       ? threshold.type === 'fixed'

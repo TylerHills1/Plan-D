@@ -52,16 +52,8 @@ export interface MapStartingPlace {
   bbox?: Bbox | null;
 }
 
-const STARTING_PLACE_MAX_BBOX_DEGREES = 2.5;
+/** Stage 1 bboxes are pre-framed by frameInitialBbox, so this only caps city-level zoom. */
 const STARTING_PLACE_CITY_ZOOM = 10.5;
-const STARTING_PLACE_MAX_ZOOM = 12;
-
-function isOversizedBbox(bbox: Bbox): boolean {
-  return (
-    bbox[2] - bbox[0] > STARTING_PLACE_MAX_BBOX_DEGREES ||
-    bbox[3] - bbox[1] > STARTING_PLACE_MAX_BBOX_DEGREES
-  );
-}
 
 type MarkerStyle = { idle: string; active: string; glyph: GlyphKind };
 type GlyphKind = 'idea' | 'plan' | 'private' | 'booking' | 'stay';
@@ -592,32 +584,22 @@ export function MapCanvas({
       });
     } else if (plan.stage === 1) {
       const bbox = startingPlace ? startingPlace.bbox ?? null : plan.bounds;
-      const center: [number, number] | null = startingPlace
-        ? [startingPlace.centerLng, startingPlace.centerLat]
-        : plan.bounds
-          ? [(plan.bounds[0] + plan.bounds[2]) / 2, (plan.bounds[1] + plan.bounds[3]) / 2]
-          : null;
-
-      if (!bbox || isOversizedBbox(bbox)) {
-        // Administrative boundaries such as Tokyo include distant islands; fitBounds would
-        // zoom out over the ocean, so centre on the place itself at city zoom instead.
-        if (center) {
-          map.flyTo({
-            center,
-            zoom: STARTING_PLACE_CITY_ZOOM,
-            pitch,
-            bearing: 0,
-            speed: 1.2,
-            padding: cameraPad,
-            duration: 1200,
-          });
-        }
-      } else {
+      if (bbox) {
         map.fitBounds(toBounds(bbox), {
           padding: cameraPad,
-          maxZoom: STARTING_PLACE_MAX_ZOOM,
+          maxZoom: STARTING_PLACE_CITY_ZOOM,
           pitch,
           bearing: 0,
+          duration: 1200,
+        });
+      } else if (startingPlace) {
+        map.flyTo({
+          center: [startingPlace.centerLng, startingPlace.centerLat],
+          zoom: STARTING_PLACE_CITY_ZOOM,
+          pitch,
+          bearing: 0,
+          speed: 1.2,
+          padding: cameraPad,
           duration: 1200,
         });
       }

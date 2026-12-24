@@ -61,6 +61,7 @@ export const api = {
     tripId: string,
     body: {
       initialBbox?: Bbox | null;
+      startingPlaceId?: string | null;
       startDate?: string | null;
       endDate?: string | null;
       threshold?: Threshold;
