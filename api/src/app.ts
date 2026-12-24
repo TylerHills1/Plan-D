@@ -1,8 +1,10 @@
 import { Hono } from 'hono';
+import { cors } from 'hono/cors';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import type { ApiErrorBody, HealthResponse } from '@plan-d/shared';
 import type { AppEnv } from './env';
 import { ApiError } from './lib/errors';
+import { isAllowedOrigin } from './lib/cors';
 import { accountRoutes } from './routes/account';
 import { bookingRoutes } from './routes/bookings';
 import { categoryRoutes } from './routes/categories';
@@ -18,6 +20,16 @@ import { suggestionRoutes } from './routes/suggestions';
 import { tripRoutes } from './routes/trips';
 
 export const app = new Hono<AppEnv>();
+
+app.use(
+  '/api/*',
+  cors({
+    origin: (origin, c) => (isAllowedOrigin(origin, c.env.APP_ORIGIN) ? origin : undefined),
+    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+    maxAge: 600,
+  }),
+);
 
 app.get('/api/v1/health', async (c) => {
   await c.env.DB.prepare('SELECT 1').first();

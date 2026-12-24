@@ -28,20 +28,25 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   if (session) headers.Authorization = `Bearer ${session.token}`;
 
+  const method = options.method ?? 'GET';
+  const url = `${BASE_URL}/api/v1${path}`;
+
   let res: Response;
   try {
-    res = await fetch(`${BASE_URL}/api/v1${path}`, {
-      method: options.method ?? 'GET',
+    res = await fetch(url, {
+      method,
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     });
-  } catch {
+  } catch (cause) {
+    console.error(`[api] ${method} ${url} network/CORS failure`, cause);
     throw new ApiError(0, 'network', UNREACHABLE_ERROR);
   }
   const isEmpty = res.status === 204;
   const data: unknown = isEmpty ? null : await res.json().catch(() => undefined);
 
   if (!res.ok) {
+    console.error(`[api] ${method} ${url} failed with status ${res.status}`);
     if (res.status === 401 && session) setSession(null);
     const error = (data as ApiErrorBody | null | undefined)?.error;
     throw new ApiError(res.status, error?.code ?? 'error', error?.message ?? GENERIC_ERROR);

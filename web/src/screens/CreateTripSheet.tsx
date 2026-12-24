@@ -163,23 +163,39 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
           onClear={() => setDeparture(null)}
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="block w-full min-w-0 max-w-full">
+          <div className="relative block w-full min-w-0 max-w-full">
             <Field
               label="Starts (optional)"
               type="date"
-              className="block w-full min-w-0 max-w-full min-h-[44px] text-base text-ink"
+              className={`block w-full min-w-0 max-w-full min-h-[44px] text-base ${startDate ? 'text-ink' : 'text-transparent'}`}
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
             />
+            {!startDate && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-base text-muted"
+              >
+                Select start date
+              </span>
+            )}
           </div>
-          <div className="block w-full min-w-0 max-w-full">
+          <div className="relative block w-full min-w-0 max-w-full">
             <Field
               label="Ends (optional)"
               type="date"
-              className="block w-full min-w-0 max-w-full min-h-[44px] text-base text-ink"
+              className={`block w-full min-w-0 max-w-full min-h-[44px] text-base ${endDate ? 'text-ink' : 'text-transparent'}`}
               value={endDate}
               onChange={(event) => setEndDate(event.target.value)}
             />
+            {!endDate && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-base text-muted"
+              >
+                Select end date
+              </span>
+            )}
           </div>
         </div>
         {dateError && <ErrorText>{dateError}</ErrorText>}
