@@ -59,9 +59,23 @@ describe('geocode result mapping', () => {
 });
 
 describe('geocode endpoint', () => {
-  it('requires a session', async () => {
+  it('works without a session so trip creation can search destinations', async () => {
+    const cached = [
+      {
+        name: 'Tokyo',
+        displayName: 'Tokyo, Japan',
+        level: 'city',
+        lat: 35.68,
+        lng: 139.76,
+        bbox: [139.5, 35.5, 139.9, 35.9],
+        providerRef: 'relation:1543125',
+      },
+    ];
+    await env.KV.put(`geocode:v3:${await sha256Hex('tokyo')}`, JSON.stringify(cached));
+
     const res = await call('/api/v1/geocode?q=tokyo');
-    expect(res.status).toBe(401);
+    expect(res.status).toBe(200);
+    expect(res.json.results[0].name).toBe('Tokyo');
   });
 
   it('rejects very short queries', async () => {
