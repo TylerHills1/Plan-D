@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: "Plan'd",
-        short_name: "Plan'd",
+        name: 'Plan-D',
+        short_name: 'Plan-D',
         description: 'Plan trips together.',
         start_url: '/',
         scope: '/',
