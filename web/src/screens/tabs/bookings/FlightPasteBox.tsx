@@ -17,7 +17,7 @@ export function FlightPasteBox({ onFill }: FlightPasteBoxProps) {
   if (details.arrivesAt) found.push(`arrives ${details.arrivesAt.replace('T', ' ')}`);
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl bg-canvas p-3">
+    <div className="flex min-w-0 max-w-full flex-col gap-2 rounded-xl bg-canvas p-3">
       <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-ink">
         <span>Paste flight confirmation text (optional)</span>
         <textarea
@@ -25,7 +25,7 @@ export function FlightPasteBox({ onFill }: FlightPasteBoxProps) {
           value={text}
           placeholder="Paste the airline email or SMS"
           onChange={(event) => setText(event.target.value)}
-          className="rounded-xl border border-line bg-surface p-3 text-base font-normal text-ink outline-none focus:border-accent"
+          className="w-full min-w-0 max-w-full rounded-xl border border-line bg-surface p-3 text-base font-normal text-ink outline-none focus:border-accent"
         />
       </label>
       {found.length > 0 && (

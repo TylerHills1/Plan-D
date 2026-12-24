@@ -26,10 +26,10 @@ export function FlightAirportField({ label, value, onChange, hint }: FlightAirpo
 
   if (value) {
     return (
-      <div className="flex items-center justify-between gap-3 rounded-xl bg-canvas p-3">
-        <div>
+      <div className="flex min-w-0 max-w-full items-center justify-between gap-3 rounded-xl bg-canvas p-3">
+        <div className="min-w-0">
           <p className="text-sm text-muted">{label}</p>
-          <p className="font-medium">{placeOptionLabel(value)}</p>
+          <p className="break-words font-medium">{placeOptionLabel(value)}</p>
         </div>
         <Button variant="ghost" className="min-h-9 px-3" onClick={() => onChange(null)}>
           Clear
@@ -39,7 +39,7 @@ export function FlightAirportField({ label, value, onChange, hint }: FlightAirpo
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl bg-canvas p-3">
+    <div className="flex min-w-0 max-w-full flex-col gap-2 rounded-xl bg-canvas p-3">
       <p className="text-sm text-muted">{label}</p>
       {hint && (
         <button

@@ -39,9 +39,9 @@ export function VisibilityPicker({
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 max-w-full flex-col gap-2">
       <span className="text-sm font-medium">Who can see this?</span>
-      <div role="radiogroup" aria-label="Who can see this" className="grid grid-cols-2 gap-2">
+      <div role="radiogroup" aria-label="Who can see this" className="grid min-w-0 grid-cols-2 gap-2">
         {options.map((option) => (
           <button
             key={option.id}
@@ -49,7 +49,7 @@ export function VisibilityPicker({
             role="radio"
             aria-checked={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`min-h-11 rounded-xl px-3 text-sm font-medium ring-1 transition ${
+            className={`min-h-11 min-w-0 break-words rounded-xl px-3 text-sm font-medium ring-1 transition ${
               value === option.id ? 'bg-accent text-white ring-accent' : 'bg-surface text-ink ring-line'
             }`}
           >

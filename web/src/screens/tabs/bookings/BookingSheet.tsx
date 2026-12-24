@@ -207,18 +207,21 @@ export function BookingSheet({
       <Field
         label={isFlight ? 'Departs (optional)' : 'Starts (optional)'}
         type="datetime-local"
+        className="min-w-0 max-w-full"
         value={startsAt}
         onChange={(event) => setStartsAt(event.target.value)}
       />
       <Field
         label={isFlight ? 'Arrives (optional)' : 'Ends (optional)'}
         type="datetime-local"
+        className="min-w-0 max-w-full"
         value={endsAt}
         onChange={(event) => setEndsAt(event.target.value)}
       />
       <Field
         label="Time zone (optional)"
         placeholder="e.g. Asia/Tokyo"
+        className="min-w-0 max-w-full"
         value={tz}
         maxLength={64}
         onChange={(event) => setTz(event.target.value)}
@@ -228,17 +231,19 @@ export function BookingSheet({
 
   const priceFields = (
     <>
-      <div className="grid grid-cols-[1fr_6rem] gap-3">
+      <div className="grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)_minmax(0,6rem)] gap-3">
         <Field
           label="Price (optional)"
           inputMode="decimal"
           placeholder="0"
+          className="min-w-0 max-w-full"
           value={price}
           onChange={(event) => setPrice(event.target.value)}
         />
         <Field
           label="Currency"
           maxLength={3}
+          className="min-w-0 max-w-full"
           value={currency}
           onChange={(event) => {
             setCurrencyTouched(true);
@@ -252,7 +257,7 @@ export function BookingSheet({
 
   return (
     <Sheet title={booking ? 'Edit booking' : 'Add booking'} onClose={onClose}>
-      <form className="flex max-h-[75dvh] flex-col gap-4 overflow-y-auto pr-1" onSubmit={submit}>
+      <form className="flex max-h-[75dvh] max-w-full flex-col gap-4 overflow-y-auto overflow-x-hidden pr-1" onSubmit={submit}>
         <p className="text-xs leading-relaxed text-muted">
           Bookings hold confirmed arrangements. Adding one does not change any idea’s status or add it to the itinerary.
         </p>
@@ -342,7 +347,7 @@ export function BookingSheet({
               ))}
             </Select>
 
-            <div className="rounded-xl bg-canvas p-3">
+            <div className="min-w-0 max-w-full rounded-xl bg-canvas p-3">
               <PlacePicker label="Location (optional)" value={place} onChange={setPlace} />
               {!place && !booking && (
                 <p className="mt-2 text-xs text-muted">
