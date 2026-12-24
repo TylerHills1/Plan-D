@@ -58,7 +58,6 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [destination, setDestination] = useState<GeocodeResult | null>(null);
-  const [departure, setDeparture] = useState<GeocodeResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -92,15 +91,8 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
           destinationPlace = await savePlaceFromGeocode(destination);
           await api.updateTrip(res.trip.id, { startingPlaceId: destinationPlace.id });
         }
-        const departurePlace = departure ? await savePlaceFromGeocode(departure) : null;
-        const travel: { departurePlaceId?: string; arrivalPlaceId?: string } = {};
-        if (departurePlace) travel.departurePlaceId = departurePlace.id;
-        if (destinationPlace) travel.arrivalPlaceId = destinationPlace.id;
-        if (Object.keys(travel).length > 0) {
-          await api.updateTravel(res.trip.id, travel);
-        }
       } catch {
-        // The trip already exists; don't block navigation on optional travel pre-fill.
+        // The trip already exists; don't block navigation on the destination place save.
       }
 
       onClose();
@@ -140,16 +132,6 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
             setError(null);
           }}
           onClear={() => setDestination(null)}
-        />
-        <PlacePicker
-          label="Departing from (optional)"
-          placeholder="Search a city, airport or station"
-          value={departure}
-          onPick={(result) => {
-            setDeparture(result);
-            setError(null);
-          }}
-          onClear={() => setDeparture(null)}
         />
         <div className="grid grid-cols-2 gap-3">
           <div className="relative block w-full min-w-0 max-w-full">

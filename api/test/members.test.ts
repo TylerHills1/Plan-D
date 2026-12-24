@@ -108,4 +108,35 @@ describe('members list and personal travel', () => {
     expect(res.status).toBe(404);
     expect(res.json.error.code).toBe('place_not_found');
   });
+
+  it('never changes trip framing when a member sets travel', async () => {
+    const trip = await setupTrip();
+    const destination = await call('/api/v1/places', {
+      method: 'POST',
+      token: trip.owner.token,
+      body: { level: 'city', name: 'Tokyo', lat: 35.68, lng: 139.69 },
+    });
+    const bbox = [122.9, 24, 145.8, 45.6];
+    await call(`/api/v1/trips/${trip.tripId}`, {
+      method: 'PATCH',
+      token: trip.owner.token,
+      body: { initialBbox: bbox, startingPlaceId: destination.json.id },
+    });
+
+    const origin = await call('/api/v1/places', {
+      method: 'POST',
+      token: trip.member.token,
+      body: { level: 'city', name: 'Auckland', lat: -36.85, lng: 174.76 },
+    });
+    const patch = await call(`/api/v1/trips/${trip.tripId}/me`, {
+      method: 'PATCH',
+      token: trip.member.token,
+      body: { departurePlaceId: origin.json.id, arrivalPlaceId: origin.json.id },
+    });
+    expect(patch.status).toBe(200);
+
+    const after = await call(`/api/v1/trips/${trip.tripId}`, { token: trip.member.token });
+    expect(after.json.trip.initialBbox).toEqual(bbox);
+    expect(after.json.trip.startingPlaceId).toBe(destination.json.id);
+  });
 });

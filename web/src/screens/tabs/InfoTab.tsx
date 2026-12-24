@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import {
-  placeLabel,
-  pointBbox,
   tripDateOrderError,
-  type GeocodeResult,
   type Role,
   type ThresholdType,
   type TripView,
 } from '@plan-d/shared';
-import { CalendarDays, Check, MapPin, Shield, ShieldCheck, UserRound } from 'lucide-react';
+import { CalendarDays, Check, Shield, ShieldCheck, UserRound } from 'lucide-react';
 import { api } from '../../api/endpoints';
 import { messageOf } from '../../api/client';
 import { navigate } from '../../lib/router';
@@ -22,7 +19,6 @@ import {
   SettingsGroup,
   SettingsRow,
 } from '../../components/ui';
-import { PlaceSearchBox } from '../../components/PlaceSearchBox';
 
 interface InfoTabProps {
   trip: TripView;
@@ -40,13 +36,10 @@ function thresholdSummary(type: ThresholdType, value?: number): string {
 export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
   const [busy, setBusy] = useState(false);
   const [datesError, setDatesError] = useState<string | null>(null);
-  const [areaError, setAreaError] = useState<string | null>(null);
   const [thresholdError, setThresholdError] = useState<string | null>(null);
   const [ownerError, setOwnerError] = useState<string | null>(null);
   const [startDate, setStartDate] = useState(trip.startDate ?? '');
   const [endDate, setEndDate] = useState(trip.endDate ?? '');
-  const [startAreaLabel, setStartAreaLabel] = useState<string | null>(null);
-  const [startAreaOpen, setStartAreaOpen] = useState(false);
   const [thresholdType, setThresholdType] = useState<ThresholdType>(trip.threshold.type);
   const [thresholdValue, setThresholdValue] = useState(String(trip.threshold.value ?? 2));
 
@@ -54,7 +47,6 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
   const dateOrderError = tripDateOrderError(startDate || null, endDate || null);
   const datesChanged = (startDate || null) !== trip.startDate || (endDate || null) !== trip.endDate;
   const datesSummary = trip.startDate || trip.endDate ? formatDates(trip.startDate, trip.endDate) : 'Not set';
-  const startAreaSummary = startAreaLabel ?? (trip.initialBbox ? 'Area set' : 'Not set');
 
   const thresholdValueNumber = Number(thresholdValue);
   const thresholdValueValid =
@@ -64,21 +56,6 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
   const thresholdChanged =
     thresholdType !== trip.threshold.type ||
     (thresholdType === 'fixed' && thresholdValueNumber !== trip.threshold.value);
-
-  async function setStartArea(result: GeocodeResult) {
-    setAreaError(null);
-    try {
-      await api.updateTrip(trip.id, {
-        initialBbox: result.bbox ?? pointBbox(result.lat, result.lng, 0.5),
-        ...(result.countryCode ? { countryCode: result.countryCode } : {}),
-      });
-      setStartAreaLabel(placeLabel(result).primary);
-      setStartAreaOpen(false);
-      onChanged();
-    } catch (err) {
-      setAreaError(messageOf(err));
-    }
-  }
 
   async function saveDates() {
     setBusy(true);
@@ -211,21 +188,6 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
                   </Button>
                 )}
               </div>
-            </div>
-          </CollapsibleSettingsRow>
-
-          <CollapsibleSettingsRow
-            icon={MapPin}
-            tone="forest"
-            label="Starting Area"
-            value={startAreaSummary}
-            valueTitle={startAreaSummary}
-            open={startAreaOpen}
-            onOpenChange={setStartAreaOpen}
-          >
-            <div className="flex flex-col gap-3">
-              <PlaceSearchBox placeholder="Search a country or region" onPick={setStartArea} />
-              {areaError && <ErrorText>{areaError}</ErrorText>}
             </div>
           </CollapsibleSettingsRow>
 
