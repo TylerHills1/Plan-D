@@ -70,6 +70,7 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
     try {
       await api.updateTrip(trip.id, {
         initialBbox: result.bbox ?? pointBbox(result.lat, result.lng, 0.5),
+        ...(result.countryCode ? { countryCode: result.countryCode } : {}),
       });
       setStartAreaLabel(placeLabel(result).primary);
       setStartAreaOpen(false);

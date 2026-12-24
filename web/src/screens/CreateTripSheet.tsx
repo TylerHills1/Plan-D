@@ -83,6 +83,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
         ...(endDate ? { endDate } : {}),
         ...(destinationPlace ? { startingPlaceId: destinationPlace.id } : {}),
         ...(destination ? { initialBbox: frameInitialBbox(destination) } : {}),
+        ...(destination?.countryCode ? { countryCode: destination.countryCode } : {}),
       });
       if (res.session) setSession(res.session);
 

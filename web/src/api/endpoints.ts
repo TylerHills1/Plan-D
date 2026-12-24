@@ -51,6 +51,7 @@ export const api = {
     endDate?: string;
     startingPlaceId?: string;
     initialBbox?: Bbox;
+    countryCode?: string;
   }) => request<CreateTripResponse>('/trips', { method: 'POST', body }),
 
   listTrips: () => request<{ trips: TripListItem[] }>('/trips').then((res) => res.trips),
@@ -61,6 +62,7 @@ export const api = {
     tripId: string,
     body: {
       initialBbox?: Bbox | null;
+      countryCode?: string;
       startingPlaceId?: string | null;
       startDate?: string | null;
       endDate?: string | null;

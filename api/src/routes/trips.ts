@@ -21,6 +21,7 @@ import {
   type TripRow,
 } from '../db/trips';
 import { findHomeCurrency, insertUserStatement } from '../db/users';
+import { resolveInitialBbox } from '../lib/countryFrame';
 import { ApiError } from '../lib/errors';
 import { ulid } from '../lib/ids';
 import { nowIso } from '../lib/time';
@@ -45,6 +46,7 @@ tripRoutes.post('/trips', async (c) => {
   const at = nowIso();
   const userId = existingUserId ?? ulid();
   const tripId = ulid();
+  const initialBbox = await resolveInitialBbox(c.env, body.countryCode, body.initialBbox);
   const trip: TripRow = {
     id: tripId,
     owner_id: userId,
@@ -52,7 +54,7 @@ tripRoutes.post('/trips', async (c) => {
     status: 'planning',
     start_date: body.startDate ?? null,
     end_date: body.endDate ?? null,
-    initial_bbox: body.initialBbox ? JSON.stringify(body.initialBbox) : null,
+    initial_bbox: initialBbox ? JSON.stringify(initialBbox) : null,
     starting_place_id: body.startingPlaceId ?? null,
     approval_threshold_type: 'majority',
     approval_threshold_value: null,
@@ -103,7 +105,8 @@ tripRoutes.patch('/trips/:tripId', requireSession, requireTripMember, async (c) 
   }
   const body = validated(parseInput(updateTripSchema, await readJson(c.req.raw)));
   const current = await loadTrip(c.env.DB, actor.tripId);
-  const updated = applyTripUpdate(current, body, nowIso());
+  const initialBbox = await resolveInitialBbox(c.env, body.countryCode, body.initialBbox);
+  const updated = applyTripUpdate(current, { ...body, initialBbox }, nowIso());
   const dateError = tripDateOrderError(updated.start_date, updated.end_date);
   if (dateError) throw new ApiError(400, 'invalid_dates', dateError);
   await updateTripStatement(c.env.DB, updated).run();

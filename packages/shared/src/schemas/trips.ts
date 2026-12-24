@@ -6,6 +6,8 @@ export const createTripSchema = z.object({
   startDate: isoDateSchema.nullable().optional(),
   endDate: isoDateSchema.nullable().optional(),
   initialBbox: bboxSchema.optional(),
+  /** ISO 3166-1 alpha-2 of the destination. The server frames its country around initialBbox. */
+  countryCode: z.string().regex(/^[A-Z]{2}$/).optional(),
   startingPlaceId: z.string().min(1).max(64).optional(),
 });
 
@@ -26,6 +28,7 @@ export const updateTripSchema = z
     startDate: isoDateSchema.nullable().optional(),
     endDate: isoDateSchema.nullable().optional(),
     initialBbox: bboxSchema.nullable().optional(),
+    countryCode: z.string().regex(/^[A-Z]{2}$/).optional(),
     startingPlaceId: z.string().min(1).max(64).nullable().optional(),
     threshold: thresholdSchema.optional(),
   })

@@ -95,6 +95,35 @@ export async function searchNominatim(env: Env, query: string): Promise<GeocodeR
     .filter((result): result is GeocodeResult => result !== null);
 }
 
+/** Country-level result for a code, used to frame a trip's initial map view. Returns null on any failure. */
+export async function lookupCountry(env: Env, countryCode: string): Promise<GeocodeResult | null> {
+  const code = countryCode.toLowerCase();
+  const url = new URL(NOMINATIM_URL);
+  url.searchParams.set('q', code);
+  url.searchParams.set('countrycodes', code);
+  url.searchParams.set('featuretype', 'country');
+  url.searchParams.set('format', 'jsonv2');
+  url.searchParams.set('limit', '1');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('accept-language', 'en');
+
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': env.GEOCODE_USER_AGENT, Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+    const items: unknown = await res.json().catch(() => null);
+    if (!Array.isArray(items)) return null;
+    return (
+      (items as NominatimItem[])
+        .map(toGeocodeResult)
+        .find((result): result is GeocodeResult => result !== null && result.level === 'country') ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
 /** Nominatim first; Photon when Nominatim is blocked, rate-limited, or returns nothing. */
 export async function searchGeocoder(env: Env, query: string): Promise<GeocodeResult[]> {
   let nominatimError: unknown = null;

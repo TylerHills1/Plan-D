@@ -223,15 +223,17 @@ export function MapTab({ tripId, trip, homeCurrency }: MapTabProps) {
 
     for (const booking of bookingPins) {
       if (!show(bookingCategory(booking.bookingType), booking.visibility)) continue;
-      result.push({
+      const marker = {
         id: `booking:${booking.id}`,
-        lat: booking.place.lat,
-        lng: booking.place.lng,
         label: booking.displayTitle,
         subLabel: `Booking · ${BOOKING_TYPE_LABEL[booking.bookingType]}`,
-        kind: booking.bookingType === 'stay' ? 'stay' : 'booking',
+        kind: booking.bookingType === 'stay' ? ('stay' as const) : ('booking' as const),
         sharing: sharingOf(booking.visibility),
-      });
+      };
+      result.push({ ...marker, lat: booking.place.lat, lng: booking.place.lng });
+      if (booking.bookingType === 'flight' && booking.arrivalPlace) {
+        result.push({ ...marker, lat: booking.arrivalPlace.lat, lng: booking.arrivalPlace.lng });
+      }
     }
 
     for (const item of itineraryPins) {
