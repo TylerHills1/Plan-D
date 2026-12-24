@@ -8,6 +8,7 @@ export * from './map/deeplinks';
 export * from './map/route';
 export * from './destinations/order';
 export * from './bookings/title';
+export * from './email/eml';
 export * from './places/labels';
 export * from './currency';
 export * from './itinerary/schedule';

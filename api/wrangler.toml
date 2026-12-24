@@ -18,3 +18,7 @@ migrations_dir = "migrations"
 binding = "KV"
 # Placeholder for local development. Replace with the real ID when the remote KV namespace is created.
 id = "5cd32194134049ec8c52f6a99bb9bf3d"
+
+[[r2_buckets]]
+binding = "BOOKING_FILES"
+bucket_name = "plan-d-booking-files"

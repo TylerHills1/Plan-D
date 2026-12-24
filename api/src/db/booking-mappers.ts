@@ -50,6 +50,9 @@ export function toBookingView(row: BookingRow, actor: Actor): BookingView {
     confirmationUrl: row.confirmation_url,
     documentUrl: row.document_url,
     notes: row.notes,
+    confirmationText: row.confirmation_text,
+    attachmentName: row.attachment_name,
+    attachmentMime: row.attachment_mime,
     canEdit: can(actor, 'booking.edit', {
       visibility: row.visibility,
       itemOwnerId: row.owner_id,

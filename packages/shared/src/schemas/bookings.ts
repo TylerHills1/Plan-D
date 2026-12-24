@@ -51,7 +51,10 @@ const bookingBase = z.object({
   confirmationUrl: z.url().nullable().optional(),
   documentUrl: z.url().nullable().optional(),
   notes: z.string().max(2000).nullable().optional(),
+  confirmationText: z.string().max(20000).nullable().optional(),
 });
+
+export const BOOKING_ATTACHMENT_MAX_BYTES = 5 * 1024 * 1024;
 
 export const bookingVisibilitySchema = z.enum(['private', 'shared_all', 'shared_current', 'shared_selected']);
 

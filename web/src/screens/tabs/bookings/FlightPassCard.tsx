@@ -7,6 +7,7 @@ import { Money } from '../../../components/Money';
 import { useLoad } from '../../../lib/useLoad';
 import { formatLocalDateTime } from '../../../lib/itinerary';
 import type { FlightInfo } from '../../../lib/flights';
+import { BookingConfirmation } from './BookingConfirmation';
 import { FlightStatusPill } from './FlightStatusPill';
 import { usePassStack } from './PassStackContext';
 
@@ -191,6 +192,8 @@ export function FlightPassCard({
               )}
             </div>
           )}
+
+          <BookingConfirmation booking={booking} className="border-t border-line px-4 py-3" />
 
           {booking.canEdit && (
             <div className="flex justify-end gap-1 border-t border-line px-3 py-2">

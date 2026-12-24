@@ -3,6 +3,7 @@ import { Button } from '../../../components/ui';
 import { CopyButton } from '../../../components/CopyButton';
 import { Money } from '../../../components/Money';
 import { BOOKING_TYPE_LABEL, formatBookingTime } from '../../../lib/itinerary';
+import { BookingConfirmation } from './BookingConfirmation';
 
 interface BookingCardProps {
   booking: BookingView;
@@ -82,6 +83,8 @@ export function BookingCard({
       )}
 
       {booking.notes && <p className="whitespace-pre-wrap text-sm text-ink/85">{booking.notes}</p>}
+
+      <BookingConfirmation booking={booking} />
 
       <div className="flex flex-wrap items-center gap-3">
         {booking.confirmationUrl && (

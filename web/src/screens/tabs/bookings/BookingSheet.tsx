@@ -18,6 +18,7 @@ import { currencyDigits, defaultCurrencyFor, toMinorUnits } from '../../../lib/c
 import type { ConfirmationDetails } from '../../../lib/flightConfirmation';
 import { useLoad } from '../../../lib/useLoad';
 import { FlightFields } from './FlightFields';
+import { BookingConfirmationInput, type FileChange } from './BookingConfirmationInput';
 import { FlightPasteBox } from './FlightPasteBox';
 import { VisibilityPicker } from './VisibilityPicker';
 
@@ -96,6 +97,11 @@ export function BookingSheet({
   const [confirmationUrl, setConfirmationUrl] = useState(booking?.confirmationUrl ?? '');
   const [documentUrl, setDocumentUrl] = useState(booking?.documentUrl ?? '');
   const [notes, setNotes] = useState(booking?.notes ?? '');
+  const [confirmationText, setConfirmationText] = useState(booking?.confirmationText ?? '');
+  const [savedFileName, setSavedFileName] = useState<string | null>(booking?.attachmentName ?? null);
+  const [fileChange, setFileChange] = useState<FileChange>({ kind: 'keep' });
+  /** Set once a new booking is created, so a failed file upload retries as an update, not a duplicate. */
+  const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -173,19 +179,37 @@ export function BookingSheet({
       confirmationUrl: confirmationUrl.trim() || null,
       documentUrl: documentUrl.trim() || null,
       notes: notes.trim() || null,
+      confirmationText: confirmationText.trim() || null,
     };
 
     setBusy(true);
+    let bookingWritten = false;
     try {
-      if (booking) await api.updateBooking(tripId, booking.id, booking.canEditVisibility ? { ...body, ...sharing } : body);
-      else await api.createBooking(tripId, { ...body, ...sharing });
+      let id = booking?.id ?? savedId;
+      if (id) await api.updateBooking(tripId, id, booking && !booking.canEditVisibility ? body : { ...body, ...sharing });
+      else id = (await api.createBooking(tripId, { ...body, ...sharing })).id;
+      setSavedId(id);
+      bookingWritten = true;
+      await applyFileChange(id);
       onSaved();
       onClose();
     } catch (err) {
-      setError(messageOf(err));
+      if (bookingWritten) onSaved();
+      setError(bookingWritten ? `Saved the booking, but the file was not updated. ${messageOf(err)}` : messageOf(err));
     } finally {
       setBusy(false);
     }
+  }
+
+  async function applyFileChange(bookingId: string) {
+    if (fileChange.kind === 'replace') {
+      const saved = await api.uploadBookingAttachment(tripId, bookingId, fileChange.file);
+      setSavedFileName(saved.attachmentName);
+    } else if (fileChange.kind === 'remove') {
+      await api.deleteBookingAttachment(tripId, bookingId);
+      setSavedFileName(null);
+    }
+    setFileChange({ kind: 'keep' });
   }
 
   const titleInput = (
@@ -373,6 +397,14 @@ export function BookingSheet({
           placeholder="https://"
           value={documentUrl}
           onChange={(event) => setDocumentUrl(event.target.value)}
+        />
+
+        <BookingConfirmationInput
+          text={confirmationText}
+          onTextChange={setConfirmationText}
+          savedFileName={savedFileName}
+          fileChange={fileChange}
+          onFileChange={setFileChange}
         />
 
         <TextArea label="Notes (optional)" maxLength={2000} value={notes} onChange={(event) => setNotes(event.target.value)} />

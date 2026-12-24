@@ -21,6 +21,7 @@ import {
   type TripRow,
 } from '../db/trips';
 import { findHomeCurrency, insertUserStatement } from '../db/users';
+import { bookingFilesPrefix, deleteObjectsWithPrefix } from '../lib/attachments';
 import { resolveInitialBbox } from '../lib/countryFrame';
 import { ApiError } from '../lib/errors';
 import { ulid } from '../lib/ids';
@@ -119,6 +120,9 @@ tripRoutes.delete('/trips/:tripId', requireSession, requireTripMember, async (c)
     throw new ApiError(403, 'forbidden', 'Only the owner can delete a trip');
   }
   await c.env.DB.batch(deleteTripRowsStatements(c.env.DB, actor.tripId));
+  await deleteObjectsWithPrefix(c.env.BOOKING_FILES, bookingFilesPrefix(actor.tripId)).catch((error: unknown) => {
+    console.error('trip file cleanup failed', error);
+  });
   return c.json({ id: actor.tripId, removed: true });
 });
 

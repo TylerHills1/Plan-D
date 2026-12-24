@@ -36,7 +36,7 @@ import type {
   UpdateSuggestionInput,
   VoteValue,
 } from '@plan-d/shared';
-import { request } from './client';
+import { request, requestBlob } from './client';
 
 export interface SuggestionFilters {
   status?: SuggestionStatus;
@@ -209,6 +209,18 @@ export const api = {
 
   deleteBooking: (tripId: string, id: string) =>
     request<{ id: string; removed: boolean }>(`/trips/${tripId}/bookings/${id}`, { method: 'DELETE' }),
+
+  uploadBookingAttachment: (tripId: string, bookingId: string, file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return request<BookingView>(`/trips/${tripId}/bookings/${bookingId}/attachment`, { method: 'POST', body: form });
+  },
+
+  downloadBookingAttachment: (tripId: string, bookingId: string) =>
+    requestBlob(`/trips/${tripId}/bookings/${bookingId}/attachment`),
+
+  deleteBookingAttachment: (tripId: string, bookingId: string) =>
+    request<BookingView>(`/trips/${tripId}/bookings/${bookingId}/attachment`, { method: 'DELETE' }),
 
   flightStatus: (flight: string, date: string) =>
     request<FlightStatusView>(`/flights/status?flight=${encodeURIComponent(flight)}&date=${date}`),

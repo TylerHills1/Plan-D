@@ -21,6 +21,7 @@ import { findDestination } from '../db/destinations';
 import { listActiveMemberIds } from '../db/members';
 import { findItineraryRow } from '../db/itinerary';
 import { findPlace } from '../db/places';
+import { bookingFilesPrefix, deleteObjectsWithPrefix } from '../lib/attachments';
 import { ApiError } from '../lib/errors';
 import { ulid } from '../lib/ids';
 import { nowIso } from '../lib/time';
@@ -102,10 +103,16 @@ function sameMemberIds(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((id, index) => id === b[index]);
 }
 
-async function requireVisibleBooking(db: D1Database, actor: Actor, id: string): Promise<BookingRow> {
+export async function requireVisibleBooking(db: D1Database, actor: Actor, id: string): Promise<BookingRow> {
   const row = await findBookingRow(db, actor.tripId, actor.userId, id);
   if (!row) throw new ApiError(404, 'not_found', 'Booking not found');
   return row;
+}
+
+export function assertCanEditBooking(actor: Actor, row: BookingRow, message = 'You cannot edit this booking'): void {
+  if (!can(actor, 'booking.edit', { visibility: row.visibility, itemOwnerId: row.owner_id, createdBy: row.owner_id ?? undefined })) {
+    throw new ApiError(403, 'forbidden', message);
+  }
 }
 
 export async function listBookings(db: D1Database, actor: Actor): Promise<BookingView[]> {
@@ -180,6 +187,7 @@ export async function createBooking(db: D1Database, actor: Actor, input: CreateB
     confirmation_url: input.confirmationUrl ?? null,
     document_url: input.documentUrl ?? null,
     notes: input.notes ?? null,
+    confirmation_text: input.confirmationText ?? null,
     created_at: now,
     updated_at: now,
   }).run();
@@ -194,9 +202,7 @@ export async function updateBooking(
   input: UpdateBookingInput,
 ): Promise<BookingView> {
   const row = await requireVisibleBooking(db, actor, id);
-  if (!can(actor, 'booking.edit', { visibility: row.visibility, itemOwnerId: row.owner_id, createdBy: row.owner_id ?? undefined })) {
-    throw new ApiError(403, 'forbidden', 'You cannot edit this booking');
-  }
+  assertCanEditBooking(actor, row);
 
   const visibility = input.visibility ?? row.visibility;
   const currentMemberIds = parseMemberIds(row.shared_member_ids);
@@ -252,6 +258,7 @@ export async function updateBooking(
     confirmation_url: input.confirmationUrl !== undefined ? input.confirmationUrl : row.confirmation_url,
     document_url: input.documentUrl !== undefined ? input.documentUrl : row.document_url,
     notes: input.notes !== undefined ? input.notes : row.notes,
+    confirmation_text: input.confirmationText !== undefined ? input.confirmationText : row.confirmation_text,
     created_at: row.created_at,
     updated_at: nowIso(),
   };
@@ -260,10 +267,12 @@ export async function updateBooking(
   return toBookingView(await requireVisibleBooking(db, actor, id), actor);
 }
 
-export async function deleteBooking(db: D1Database, actor: Actor, id: string): Promise<void> {
+export async function deleteBooking(db: D1Database, bucket: R2Bucket, actor: Actor, id: string): Promise<void> {
   const row = await requireVisibleBooking(db, actor, id);
-  if (!can(actor, 'booking.edit', { visibility: row.visibility, itemOwnerId: row.owner_id, createdBy: row.owner_id ?? undefined })) {
-    throw new ApiError(403, 'forbidden', 'You cannot delete this booking');
-  }
+  assertCanEditBooking(actor, row, 'You cannot delete this booking');
   await deleteBookingStatement(db, actor.tripId, id).run();
+  // The row is gone, so a failed file cleanup leaves only unreferenced objects behind.
+  await deleteObjectsWithPrefix(bucket, bookingFilesPrefix(actor.tripId, id)).catch((error: unknown) => {
+    console.error('booking file cleanup failed', error);
+  });
 }

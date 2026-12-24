@@ -35,6 +35,11 @@ export interface BookingView {
   confirmationUrl: string | null;
   documentUrl: string | null;
   notes: string | null;
+  /** Pasted or extracted confirmation email text, or null. */
+  confirmationText: string | null;
+  /** Original file name of the attached .pdf or .eml, or null. Fetch the file from the attachment endpoint. */
+  attachmentName: string | null;
+  attachmentMime: string | null;
   canEdit: boolean;
   createdAt: string;
   updatedAt: string;

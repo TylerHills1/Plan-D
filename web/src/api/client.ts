@@ -22,37 +22,49 @@ interface RequestOptions {
   body?: unknown;
 }
 
-export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+function authHeaders(): Record<string, string> {
   const session = getSession();
-  const headers: Record<string, string> = {};
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json';
-  if (session) headers.Authorization = `Bearer ${session.token}`;
+  return session ? { Authorization: `Bearer ${session.token}` } : {};
+}
 
-  const method = options.method ?? 'GET';
-  const url = `${BASE_URL}/api/v1${path}`;
-
-  let res: Response;
+async function send(url: string, method: string, headers: Record<string, string>, body: BodyInit | undefined): Promise<Response> {
   try {
-    res = await fetch(url, {
-      method,
-      headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-    });
+    return await fetch(url, { method, headers, body });
   } catch (cause) {
     console.error(`[api] ${method} ${url} network/CORS failure`, cause);
     throw new ApiError(0, 'network', UNREACHABLE_ERROR);
   }
-  const isEmpty = res.status === 204;
-  const data: unknown = isEmpty ? null : await res.json().catch(() => undefined);
+}
 
-  if (!res.ok) {
-    console.error(`[api] ${method} ${url} failed with status ${res.status}`);
-    if (res.status === 401 && session) setSession(null);
-    const error = (data as ApiErrorBody | null | undefined)?.error;
-    throw new ApiError(res.status, error?.code ?? 'error', error?.message ?? GENERIC_ERROR);
-  }
+async function failure(res: Response, method: string, url: string): Promise<never> {
+  console.error(`[api] ${method} ${url} failed with status ${res.status}`);
+  if (res.status === 401 && getSession()) setSession(null);
+  const data = (await res.json().catch(() => null)) as ApiErrorBody | null;
+  throw new ApiError(res.status, data?.error?.code ?? 'error', data?.error?.message ?? GENERIC_ERROR);
+}
+
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const headers: Record<string, string> = authHeaders();
+  const isForm = options.body instanceof FormData;
+  if (options.body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
+
+  const method = options.method ?? 'GET';
+  const url = `${BASE_URL}/api/v1${path}`;
+  const body = options.body === undefined ? undefined : isForm ? (options.body as FormData) : JSON.stringify(options.body);
+
+  const res = await send(url, method, headers, body);
+  if (!res.ok) await failure(res, method, url);
+  const data: unknown = res.status === 204 ? null : await res.json().catch(() => undefined);
   if (data === undefined) throw new Error(UNEXPECTED_RESPONSE_ERROR);
   return data as T;
+}
+
+/** For binary responses such as booking files. Sends the same auth header and error shape as request(). */
+export async function requestBlob(path: string): Promise<Blob> {
+  const url = `${BASE_URL}/api/v1${path}`;
+  const res = await send(url, 'GET', authHeaders(), undefined);
+  if (!res.ok) await failure(res, 'GET', url);
+  return res.blob();
 }
 
 export function messageOf(error: unknown): string {

@@ -39,6 +39,11 @@ export interface BookingRow extends JoinedPlaceColumns, ArrivalPlaceColumns {
   confirmation_url: string | null;
   document_url: string | null;
   notes: string | null;
+  confirmation_text: string | null;
+  /** R2 object key. Server-only, never sent to clients. */
+  attachment_key: string | null;
+  attachment_name: string | null;
+  attachment_mime: string | null;
   created_at: string;
   updated_at: string;
   /** Linked titles, used only for the display title. Read-only. */
@@ -46,10 +51,16 @@ export interface BookingRow extends JoinedPlaceColumns, ArrivalPlaceColumns {
   item_title: string | null;
 }
 
-/** Fields written on create and on PATCH. The creator (owner_id) is fixed at creation. */
+/** Fields written on create and on PATCH. The creator (owner_id) is fixed at creation. Attachments have their own write. */
 export type BookingWrite = Omit<
   BookingRow,
-  keyof JoinedPlaceColumns | keyof ArrivalPlaceColumns | 'suggestion_title' | 'item_title'
+  | keyof JoinedPlaceColumns
+  | keyof ArrivalPlaceColumns
+  | 'suggestion_title'
+  | 'item_title'
+  | 'attachment_key'
+  | 'attachment_name'
+  | 'attachment_mime'
 >;
 
 const SELECT_BOOKING = `SELECT b.id, b.trip_id, b.visibility, b.owner_id, b.shared_member_ids, b.booking_type, b.title,
@@ -57,6 +68,7 @@ const SELECT_BOOKING = `SELECT b.id, b.trip_id, b.visibility, b.owner_id, b.shar
     b.flight_number, b.itinerary_item_id, b.suggestion_id, b.destination_id, b.place_id, b.arrival_place_id,
     b.starts_at, b.ends_at, b.tz,
     b.price_minor, b.currency, b.confirmation_url, b.document_url, b.notes, b.created_at, b.updated_at,
+    b.confirmation_text, b.attachment_key, b.attachment_name, b.attachment_mime,
     (SELECT s.title FROM suggestions s WHERE s.id = b.suggestion_id) AS suggestion_title,
     (SELECT i.title FROM itinerary_items i WHERE i.id = b.itinerary_item_id) AS item_title,
     pl.id AS pl_id, pl.level AS pl_level, pl.name AS pl_name, pl.local_name AS pl_local_name,
@@ -99,8 +111,8 @@ export function insertBookingStatement(db: D1Database, row: BookingWrite): D1Pre
     .prepare(
       `INSERT INTO bookings (id, trip_id, visibility, owner_id, shared_member_ids, booking_type, title, provider, reference,
          flight_number, itinerary_item_id, suggestion_id, destination_id, place_id, arrival_place_id, starts_at, ends_at, tz,
-         price_minor, currency, confirmation_url, document_url, notes, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         price_minor, currency, confirmation_url, document_url, notes, confirmation_text, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       row.id,
@@ -126,6 +138,7 @@ export function insertBookingStatement(db: D1Database, row: BookingWrite): D1Pre
       row.confirmation_url,
       row.document_url,
       row.notes,
+      row.confirmation_text,
       row.created_at,
       row.updated_at,
     );
@@ -137,7 +150,7 @@ export function updateBookingStatement(db: D1Database, row: BookingWrite): D1Pre
       `UPDATE bookings SET visibility = ?, shared_member_ids = ?, booking_type = ?, title = ?, provider = ?, reference = ?,
          flight_number = ?, itinerary_item_id = ?, suggestion_id = ?, destination_id = ?, place_id = ?, arrival_place_id = ?,
          starts_at = ?, ends_at = ?, tz = ?, price_minor = ?, currency = ?, confirmation_url = ?, document_url = ?, notes = ?,
-         updated_at = ?
+         confirmation_text = ?, updated_at = ?
        WHERE id = ? AND trip_id = ?`,
     )
     .bind(
@@ -161,9 +174,37 @@ export function updateBookingStatement(db: D1Database, row: BookingWrite): D1Pre
       row.confirmation_url,
       row.document_url,
       row.notes,
+      row.confirmation_text,
       row.updated_at,
       row.id,
       row.trip_id,
+    );
+}
+
+export interface AttachmentWrite {
+  tripId: string;
+  id: string;
+  key: string | null;
+  name: string | null;
+  mime: string | null;
+  confirmationText: string | null;
+  updatedAt: string;
+}
+
+export function setAttachmentStatement(db: D1Database, write: AttachmentWrite): D1PreparedStatement {
+  return db
+    .prepare(
+      `UPDATE bookings SET attachment_key = ?, attachment_name = ?, attachment_mime = ?, confirmation_text = ?, updated_at = ?
+       WHERE id = ? AND trip_id = ?`,
+    )
+    .bind(
+      write.key,
+      write.name,
+      write.mime,
+      write.confirmationText,
+      write.updatedAt,
+      write.id,
+      write.tripId,
     );
 }
 
