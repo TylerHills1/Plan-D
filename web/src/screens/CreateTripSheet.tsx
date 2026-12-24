@@ -136,7 +136,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
         <div className="grid grid-cols-2 gap-3">
           <div className="relative block w-full min-w-0 max-w-full">
             <Field
-              label="Starts (optional)"
+              label="Starts"
               type="date"
               className={`block w-full min-w-0 max-w-full appearance-none min-h-[44px] text-base ${startDate ? 'text-ink' : 'text-transparent'}`}
               value={startDate}
@@ -153,7 +153,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
           </div>
           <div className="relative block w-full min-w-0 max-w-full">
             <Field
-              label="Ends (optional)"
+              label="Ends"
               type="date"
               className={`block w-full min-w-0 max-w-full appearance-none min-h-[44px] text-base ${endDate ? 'text-ink' : 'text-transparent'}`}
               value={endDate}

@@ -147,24 +147,46 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
           >
             <div className="flex flex-col gap-3">
               <div className="grid grid-cols-2 gap-3">
-                <Field
-                  label="Starts"
-                  type="date"
-                  value={startDate}
-                  onChange={(event) => {
-                    setStartDate(event.target.value);
-                    setDatesError(null);
-                  }}
-                />
-                <Field
-                  label="Ends"
-                  type="date"
-                  value={endDate}
-                  onChange={(event) => {
-                    setEndDate(event.target.value);
-                    setDatesError(null);
-                  }}
-                />
+                <div className="relative block w-full min-w-0 max-w-full">
+                  <Field
+                    label="Starts"
+                    type="date"
+                    className={`block w-full min-w-0 max-w-full appearance-none min-h-[44px] text-base ${startDate ? 'text-ink' : 'text-transparent'}`}
+                    value={startDate}
+                    onChange={(event) => {
+                      setStartDate(event.target.value);
+                      setDatesError(null);
+                    }}
+                  />
+                  {!startDate && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-ink-muted"
+                    >
+                      Start date
+                    </span>
+                  )}
+                </div>
+                <div className="relative block w-full min-w-0 max-w-full">
+                  <Field
+                    label="Ends"
+                    type="date"
+                    className={`block w-full min-w-0 max-w-full appearance-none min-h-[44px] text-base ${endDate ? 'text-ink' : 'text-transparent'}`}
+                    value={endDate}
+                    onChange={(event) => {
+                      setEndDate(event.target.value);
+                      setDatesError(null);
+                    }}
+                  />
+                  {!endDate && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-ink-muted"
+                    >
+                      End date
+                    </span>
+                  )}
+                </div>
               </div>
               {(dateOrderError || datesError) && <ErrorText>{dateOrderError ?? datesError}</ErrorText>}
               <div className="flex gap-2">
