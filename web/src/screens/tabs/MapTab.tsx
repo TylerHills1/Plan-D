@@ -88,14 +88,14 @@ function LayerChip({
       onClick={onClick}
       className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-bold tracking-[-0.005em] transition ${
         active
-          ? 'border-accent bg-accent text-white shadow-[0_8px_18px_-10px_rgba(22,58,46,0.7)]'
-          : 'border-line/80 bg-white/85 text-ink/80 shadow-[0_6px_16px_-10px_rgba(17,24,37,0.25)] backdrop-blur-xl hover:bg-white'
+          ? 'border-primary bg-primary text-primary-ink shadow-[0_8px_18px_-10px_rgba(20,20,19,0.7)]'
+          : 'border-border/80 bg-surface/85 text-ink/80 shadow-[0_6px_16px_-10px_rgba(17,24,37,0.25)] backdrop-blur-xl hover:bg-surface'
       }`}
     >
       {dot && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />}
       {label}
       {count !== undefined && (
-        <span className={`font-mono text-[10.5px] font-semibold tabular-nums ${active ? 'text-white/70' : 'text-muted'}`}>
+        <span className={`font-mono text-[10.5px] font-semibold tabular-nums ${active ? 'text-primary-ink/70' : 'text-ink-muted'}`}>
           {count}
         </span>
       )}
@@ -437,8 +437,8 @@ export function MapTab({ tripId, trip, homeCurrency }: MapTabProps) {
             onClick={() => setFiltersOpen((open) => !open)}
             className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-bold tracking-[-0.005em] transition ${
               activeFilterGroups > 0
-                ? 'border-accent bg-accent text-white shadow-[0_8px_18px_-10px_rgba(22,58,46,0.7)]'
-                : 'border-line/80 bg-white/85 text-ink/80 shadow-[0_6px_16px_-10px_rgba(17,24,37,0.25)] backdrop-blur-xl hover:bg-white'
+                ? 'border-primary bg-primary text-primary-ink shadow-[0_8px_18px_-10px_rgba(20,20,19,0.7)]'
+                : 'border-border/80 bg-surface/85 text-ink/80 shadow-[0_6px_16px_-10px_rgba(17,24,37,0.25)] backdrop-blur-xl hover:bg-surface'
             }`}
           >
             <SlidersHorizontal size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -454,12 +454,12 @@ export function MapTab({ tripId, trip, homeCurrency }: MapTabProps) {
             <div
               role="dialog"
               aria-label="Map filters"
-              className="absolute right-0 top-full z-50 mt-2 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border border-line/80 bg-white/95 p-3 shadow-[0_18px_40px_-18px_rgba(17,24,37,0.45)] backdrop-blur-xl"
+              className="absolute right-0 top-full z-50 mt-2 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border border-border/80 bg-surface/95 p-3 shadow-[0_18px_40px_-18px_rgba(17,24,37,0.45)] backdrop-blur-xl"
             >
               <section aria-labelledby="map-filter-style">
                 <h3
                   id="map-filter-style"
-                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-muted uppercase"
+                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-ink-muted uppercase"
                 >
                   Map style
                 </h3>
@@ -471,10 +471,10 @@ export function MapTab({ tripId, trip, homeCurrency }: MapTabProps) {
                 />
               </section>
 
-              <section aria-labelledby="map-filter-categories" className="mt-3 border-t border-line/80 pt-3">
+              <section aria-labelledby="map-filter-categories" className="mt-3 border-t border-border/80 pt-3">
                 <h3
                   id="map-filter-categories"
-                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-muted uppercase"
+                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-ink-muted uppercase"
                 >
                   Categories
                 </h3>
@@ -492,10 +492,10 @@ export function MapTab({ tripId, trip, homeCurrency }: MapTabProps) {
                 </div>
               </section>
 
-              <section aria-labelledby="map-filter-visibility" className="mt-3 border-t border-line/80 pt-3">
+              <section aria-labelledby="map-filter-visibility" className="mt-3 border-t border-border/80 pt-3">
                 <h3
                   id="map-filter-visibility"
-                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-muted uppercase"
+                  className="mb-2 text-[10.5px] font-bold tracking-[0.08em] text-ink-muted uppercase"
                 >
                   Visibility
                 </h3>

@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 
 const LABEL_CLASS = 'flex flex-col gap-1.5 text-[13px] font-semibold text-ink';
 const CONTROL_CLASS =
-  'min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink shadow-[inset_0_1px_2px_rgba(17,24,39,0.03)] outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10';
+  'min-h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-ink shadow-[inset_0_1px_2px_rgba(17,24,39,0.03)] outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-4 focus:ring-primary/10';
 
 export function Field({
   label,

@@ -31,8 +31,8 @@ export function TripScreen({
   if (!detail.data && detail.loading) {
     return (
       <main className="grid min-h-dvh place-items-center bg-canvas p-6">
-        <p className="flex items-center gap-2 text-sm font-medium text-muted">
-          <LoaderCircle size={17} className="animate-spin text-accent motion-reduce:animate-none" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-sm font-medium text-ink-muted">
+          <LoaderCircle size={17} className="animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
           Loading trip…
         </p>
       </main>
@@ -112,8 +112,8 @@ export function TripScreen({
 function MapLoading() {
   return (
     <div className="grid h-full w-full place-items-center bg-[#e7ece8]">
-      <span className="flex items-center gap-2 rounded-full border border-line bg-white/90 px-4 py-2 text-sm font-medium text-muted shadow-card backdrop-blur">
-        <LoaderCircle size={16} className="animate-spin text-accent motion-reduce:animate-none" aria-hidden="true" />
+      <span className="flex items-center gap-2 rounded-full border border-border bg-surface/90 px-4 py-2 text-sm font-medium text-ink-muted shadow-card backdrop-blur">
+        <LoaderCircle size={16} className="animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
         Loading map…
       </span>
     </div>

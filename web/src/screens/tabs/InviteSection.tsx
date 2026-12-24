@@ -9,9 +9,9 @@ import { Badge, BottomSheet, ErrorText, SettingsGroup, SettingsRow } from '../..
 
 const LINK_STORE_KEY = 'pland:invite-links';
 const ICON_BUTTON =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-canvas hover:text-ink disabled:opacity-35';
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas hover:text-ink disabled:opacity-35';
 const DANGER_BUTTON =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-35';
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-35';
 
 function readStoredLinks(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -130,10 +130,10 @@ export function InviteSection({ tripId, actor }: { tripId: string; actor: Actor 
       />
 
       {created && (
-        <div className="bg-accent-soft/60 px-4 py-3.5">
+        <div className="bg-surface-muted/60 px-4 py-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-accent">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-primary">
                 New {created.role === 'admin' ? 'admin' : 'member'} link
               </p>
               <p className="mt-1 break-all font-mono text-[11px] leading-relaxed text-ink/85">
@@ -149,7 +149,7 @@ export function InviteSection({ tripId, actor }: { tripId: string; actor: Actor 
                 className={ICON_BUTTON}
               >
                 {copiedId === created.id ? (
-                  <Check size={17} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                  <Check size={17} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
                 ) : (
                   <Copy size={17} strokeWidth={1.75} aria-hidden="true" />
                 )}
@@ -214,7 +214,7 @@ export function InviteSection({ tripId, actor }: { tripId: string; actor: Actor 
                     className={ICON_BUTTON}
                   >
                     {copiedId === invite.id ? (
-                      <Check size={17} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                      <Check size={17} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
                     ) : (
                       <Copy size={17} strokeWidth={1.75} aria-hidden="true" />
                     )}

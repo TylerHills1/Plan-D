@@ -97,9 +97,9 @@ export function TravelSection({ tripId }: { tripId: string }) {
         <BottomSheet title={picker === 'departure' ? 'Leaving from' : 'Arriving at'} onClose={closePicker}>
           <div className="flex flex-col gap-4">
             {current && (
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-canvas/70 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-canvas/70 px-3.5 py-2.5">
                 <span className="min-w-0">
-                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                     Current
                   </span>
                   <span className="block truncate text-sm font-semibold text-ink">

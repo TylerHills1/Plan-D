@@ -4,12 +4,12 @@ import { ChevronRight, type LucideIcon } from 'lucide-react';
 export type SettingsIconTone = 'forest' | 'terracotta' | 'amber' | 'sky' | 'violet' | 'neutral';
 
 const ICON_TONES: Record<SettingsIconTone, string> = {
-  forest: 'bg-accent text-white',
-  terracotta: 'bg-terracotta text-white',
-  amber: 'bg-[#b86e0c] text-white',
-  sky: 'bg-[#1f7a9c] text-white',
-  violet: 'bg-[#6546a3] text-white',
-  neutral: 'bg-[#6b7280] text-white',
+  forest: 'bg-primary text-primary-ink',
+  terracotta: 'bg-highlight text-primary-ink',
+  amber: 'bg-[#b86e0c] text-primary-ink',
+  sky: 'bg-[#1f7a9c] text-primary-ink',
+  violet: 'bg-[#6546a3] text-primary-ink',
+  neutral: 'bg-[#6b7280] text-primary-ink',
 };
 
 function SettingsIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: SettingsIconTone }) {
@@ -37,12 +37,12 @@ export function SettingsGroup({
   return (
     <section className={className}>
       {title && (
-        <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-muted">{title}</h2>
+        <h2 className="mb-2 px-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">{title}</h2>
       )}
-      <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
         {children}
       </div>
-      {footnote && <p className="mt-2 px-1 text-xs leading-relaxed text-muted">{footnote}</p>}
+      {footnote && <p className="mt-2 px-1 text-xs leading-relaxed text-ink-muted">{footnote}</p>}
     </section>
   );
 }
@@ -91,7 +91,7 @@ export function SettingsRow({
         <span className="block truncate text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink">
           {label}
         </span>
-        {subtitle && <span className="mt-0.5 block text-xs leading-snug text-muted">{subtitle}</span>}
+        {subtitle && <span className="mt-0.5 block text-xs leading-snug text-ink-muted">{subtitle}</span>}
       </span>
 
       {trailing !== undefined ? (
@@ -99,14 +99,14 @@ export function SettingsRow({
       ) : value !== undefined ? (
         <span
           title={valueTitle}
-          className="tnum max-w-[48%] shrink-0 truncate text-right font-mono text-[13px] font-medium text-muted"
+          className="tnum max-w-[48%] shrink-0 truncate text-right font-mono text-[13px] font-medium text-ink-muted"
         >
           {value}
         </span>
       ) : null}
 
       {showChevron && (
-        <ChevronRight size={17} strokeWidth={1.75} className="shrink-0 text-muted" aria-hidden="true" />
+        <ChevronRight size={17} strokeWidth={1.75} className="shrink-0 text-ink-muted" aria-hidden="true" />
       )}
     </>
   );
@@ -187,13 +187,13 @@ export function CollapsibleSettingsRow({
           <span className="block truncate text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink">
             {label}
           </span>
-          {subtitle && <span className="mt-0.5 block text-xs leading-snug text-muted">{subtitle}</span>}
+          {subtitle && <span className="mt-0.5 block text-xs leading-snug text-ink-muted">{subtitle}</span>}
         </span>
 
         {value !== undefined && (
           <span
             title={valueTitle}
-            className="tnum max-w-[48%] shrink-0 truncate text-right font-mono text-[13px] font-medium text-muted"
+            className="tnum max-w-[48%] shrink-0 truncate text-right font-mono text-[13px] font-medium text-ink-muted"
           >
             {value}
           </span>
@@ -201,7 +201,7 @@ export function CollapsibleSettingsRow({
 
         <span
           aria-hidden="true"
-          className={`flex shrink-0 text-muted transition-transform duration-200 ease-out ${
+          className={`flex shrink-0 text-ink-muted transition-transform duration-200 ease-out ${
             expanded ? 'rotate-90' : ''
           }`}
         >
@@ -218,7 +218,7 @@ export function CollapsibleSettingsRow({
         }`}
       >
         <div className="overflow-hidden">
-          <div className={`border-t border-line bg-canvas/40 p-4 ${panelClassName}`}>{children}</div>
+          <div className={`border-t border-border bg-canvas/40 p-4 ${panelClassName}`}>{children}</div>
         </div>
       </div>
     </div>
@@ -247,12 +247,12 @@ export function PillSwitch({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-out disabled:opacity-50 ${
-        checked ? 'bg-accent' : 'bg-line'
+        checked ? 'bg-primary' : 'bg-ink-muted/30'
       } ${className}`}
     >
       <span
         aria-hidden="true"
-        className={`block h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgba(17,24,39,0.28),0_1px_1px_rgba(17,24,39,0.12)] transition-transform duration-200 ease-out ${
+        className={`block h-5 w-5 rounded-full bg-surface shadow-[0_1px_3px_rgba(17,24,39,0.28),0_1px_1px_rgba(17,24,39,0.12)] transition-transform duration-200 ease-out ${
           checked ? 'translate-x-5' : 'translate-x-0'
         }`}
       />

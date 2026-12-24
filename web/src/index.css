@@ -5,9 +5,16 @@
     "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --color-canvas: #faf9f6;
+  --color-canvas: #f7f7f5;
   --color-surface: #ffffff;
-  --color-ink: #111827;
+  --color-surface-muted: #efefed;
+  --color-ink: #141413;
+  --color-ink-muted: #6e6e6a;
+  --color-primary: #141413;
+  --color-primary-ink: #ffffff;
+  --color-highlight: #d95d39;
+  --color-border: rgb(20 20 19 / 0.08);
+
   --color-muted: #4b5563;
   --color-line: #e5e2dc;
   --color-accent: #163a2e;
@@ -22,6 +29,36 @@
   --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 12px 28px -22px rgb(17 24 39 / 0.22);
   --shadow-float: 0 2px 6px rgb(17 24 39 / 0.06), 0 20px 44px -20px rgb(17 24 39 / 0.3);
   --shadow-sheet: 0 -12px 40px -16px rgb(17 24 39 / 0.26);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #111112;
+    --color-surface: #1c1c1e;
+    --color-surface-muted: #262629;
+    --color-ink: #f7f7f5;
+    --color-ink-muted: #9a9a96;
+    --color-primary: #f7f7f5;
+    --color-primary-ink: #141413;
+    --color-highlight: #e06844;
+    --color-border: rgb(255 255 255 / 0.1);
+    --color-muted: #9a9a96;
+    --color-line: rgb(255 255 255 / 0.1);
+  }
+}
+
+.dark {
+  --color-canvas: #111112;
+  --color-surface: #1c1c1e;
+  --color-surface-muted: #262629;
+  --color-ink: #f7f7f5;
+  --color-ink-muted: #9a9a96;
+  --color-primary: #f7f7f5;
+  --color-primary-ink: #141413;
+  --color-highlight: #e06844;
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-muted: #9a9a96;
+  --color-line: rgb(255 255 255 / 0.1);
 }
 
 @layer base {
@@ -56,12 +93,12 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta);
+    outline: 2px solid var(--color-highlight);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: rgb(200 90 50 / 0.18);
+    background: color-mix(in srgb, var(--color-highlight) 18%, transparent);
   }
 }
 
@@ -88,7 +125,7 @@
   }
 
   .frost {
-    background-color: rgb(255 255 255 / 0.84);
+    background-color: color-mix(in srgb, var(--color-surface) 84%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
     backdrop-filter: blur(20px) saturate(1.35);
   }
@@ -160,7 +197,7 @@
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.9);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
   box-shadow: var(--shadow-card);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -177,7 +214,7 @@
 
 .map-workspace .maplibregl-ctrl-attrib {
   border-radius: 8px;
-  background: rgb(255 255 255 / 0.78);
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
   font-family: var(--font-sans);
   font-size: 10px;
 }

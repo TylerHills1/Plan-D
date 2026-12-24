@@ -52,7 +52,7 @@ export function CalendarMonthView({
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold tracking-wide text-muted uppercase">
+      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold tracking-wide text-ink-muted uppercase">
         {WEEKDAYS.map((weekday) => (
           <span key={weekday}>{weekday}</span>
         ))}
@@ -75,10 +75,10 @@ export function CalendarMonthView({
               onClick={() => onPick(date)}
               className={`relative flex min-h-[3.25rem] flex-col items-center justify-start gap-1 rounded-xl border pt-1.5 pb-1 transition ${
                 selected
-                  ? 'border-accent bg-accent text-white'
+                  ? 'border-primary bg-primary text-primary-ink'
                   : inTrip
-                    ? 'border-accent/20 bg-accent-soft/60 text-ink hover:bg-accent-soft'
-                    : 'border-transparent text-muted hover:bg-ink/5'
+                    ? 'border-primary/20 bg-surface-muted/60 text-ink hover:bg-surface-muted'
+                    : 'border-transparent text-ink-muted hover:bg-ink/5'
               }`}
             >
               <span className="font-mono text-xs font-semibold tabular-nums">{Number(date.slice(8))}</span>
@@ -87,13 +87,13 @@ export function CalendarMonthView({
                   size={9}
                   strokeWidth={2}
                   aria-hidden="true"
-                  className={`absolute top-1 left-1 ${selected ? 'text-white' : 'text-sky-600'}`}
+                  className={`absolute top-1 left-1 ${selected ? 'text-primary-ink' : 'text-sky-600'}`}
                 />
               )}
               {info && info.agendaCount > 0 && (
                 <span
                   className={`absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full px-1 font-mono text-[9px] leading-none font-bold tabular-nums ${
-                    selected ? 'bg-white text-accent' : 'bg-ink text-white'
+                    selected ? 'bg-surface text-primary' : 'bg-ink text-primary-ink'
                   }`}
                 >
                   {info.agendaCount}
@@ -109,7 +109,7 @@ export function CalendarMonthView({
         })}
       </div>
 
-      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-muted">
         {CALENDAR_CATEGORIES.map((category) => (
           <span key={category} className="inline-flex items-center gap-1">
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${CATEGORY_DOT[category]}`} />

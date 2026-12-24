@@ -61,12 +61,12 @@ type GlyphKind = 'idea' | 'plan' | 'private' | 'booking' | 'stay';
 const STAY_STYLES: Record<'shared' | 'private', MarkerStyle> = {
   shared: {
     idle: 'border-[#e0b44a]/60 bg-[#fdf6dc] text-[#8a6100]',
-    active: 'border-transparent bg-[#d89b1d] text-white',
+    active: 'border-transparent bg-[#d89b1d] text-primary-ink',
     glyph: 'stay',
   },
   private: {
     idle: 'border-[#b8bec6] bg-[#f1f3f5] text-[#5b6470]',
-    active: 'border-transparent bg-[#6b7280] text-white',
+    active: 'border-transparent bg-[#6b7280] text-primary-ink',
     glyph: 'stay',
   },
 };
@@ -74,22 +74,22 @@ const STAY_STYLES: Record<'shared' | 'private', MarkerStyle> = {
 const MARKER_STYLES: Record<Exclude<MapMarkerKind, 'destination' | 'stay'>, MarkerStyle> = {
   suggestion: {
     idle: 'border-[#d9a05b]/45 bg-[#fbf3e4] text-[#8a4b08]',
-    active: 'border-transparent bg-[#b45309] text-white',
+    active: 'border-transparent bg-[#b45309] text-primary-ink',
     glyph: 'idea',
   },
   shared: {
-    idle: 'border-accent/20 bg-accent-soft text-accent',
-    active: 'border-transparent bg-accent text-white',
+    idle: 'border-primary/20 bg-surface-muted text-primary',
+    active: 'border-transparent bg-primary text-primary-ink',
     glyph: 'plan',
   },
   private: {
     idle: 'border-[#c4b5fd]/55 bg-[#f1edf9] text-[#4c1d95]',
-    active: 'border-transparent bg-[#5b21b6] text-white',
+    active: 'border-transparent bg-[#5b21b6] text-primary-ink',
     glyph: 'private',
   },
   booking: {
     idle: 'border-[#7dd3fc]/55 bg-[#eaf3f8] text-[#0c4a6e]',
-    active: 'border-transparent bg-[#0369a1] text-white',
+    active: 'border-transparent bg-[#0369a1] text-primary-ink',
     glyph: 'booking',
   },
 };
@@ -230,7 +230,7 @@ const MINIMAL_PALETTE: Array<{
   property: 'background-color' | 'fill-color' | 'line-color';
   color: string;
 }> = [
-  { ids: ['background'], property: 'background-color', color: '#F6F3EC' },
+  { ids: ['background'], property: 'background-color', color: '#F7F7F5' },
   { ids: ['park', 'landcover_wood'], property: 'fill-color', color: '#DCEAD6' },
   { ids: ['water'], property: 'fill-color', color: '#C8E2F8' },
   { ids: ['waterway'], property: 'line-color', color: '#C8E2F8' },
@@ -266,7 +266,7 @@ const ROUTE_SOURCE = 'journey-route';
 const ROUTE_CASING_LAYER = 'journey-route-casing';
 const ROUTE_SOLID_LAYER = 'journey-route-solid';
 const ROUTE_DASHED_LAYER = 'journey-route-dashed';
-const ROUTE_COLOR = '#C85A32';
+const ROUTE_COLOR = '#D95D39';
 const ARC_SOURCE = 'flight-arcs';
 const ARC_LAYER = 'flight-arcs-dashed';
 const ARC_COLOR = '#0369a1';
@@ -317,14 +317,14 @@ function createMarkerElement(item: MapMarker, selected: boolean): HTMLButtonElem
     element.className = 'flex h-8 w-8 items-center justify-center';
 
     const disc = document.createElement('span');
-    disc.className = `flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-white font-mono text-[12px] font-bold tabular-nums shadow-[0_6px_16px_-6px_rgba(17,24,39,0.5)] transition ${
-      selected ? 'bg-terracotta text-white' : 'bg-accent text-white'
+    disc.className = `flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-white font-mono text-[12px] font-bold tabular-nums shadow-[0_0_0_1px_#141413,0_6px_16px_-6px_rgba(17,24,39,0.5)] transition ${
+      selected ? 'bg-highlight text-primary-ink' : 'bg-primary text-primary-ink'
     }`;
     disc.textContent = String(item.step ?? '•');
 
     const chip = document.createElement('span');
     chip.className = `absolute left-full top-1/2 ml-1.5 flex -translate-y-1/2 flex-col rounded-2xl border px-2.5 py-1 text-left shadow-card transition ${
-      selected ? 'border-terracotta bg-terracotta text-white' : 'border-line bg-white/95 text-ink'
+      selected ? 'border-highlight bg-highlight text-primary-ink' : 'border-border bg-surface/95 text-ink'
     }`;
 
     const primary = document.createElement('span');
@@ -335,7 +335,7 @@ function createMarkerElement(item: MapMarker, selected: boolean): HTMLButtonElem
     if (item.subLabel) {
       const sub = document.createElement('span');
       sub.className = `whitespace-nowrap text-[9.5px] font-medium leading-tight ${
-        selected ? 'text-white/80' : 'text-muted'
+        selected ? 'text-primary-ink/80' : 'text-ink-muted'
       }`;
       sub.textContent = item.subLabel;
       chip.append(sub);
@@ -366,7 +366,7 @@ function createMarkerElement(item: MapMarker, selected: boolean): HTMLButtonElem
 
     if (item.subLabel) {
       const sub = document.createElement('span');
-      sub.className = 'whitespace-nowrap text-[9.5px] font-medium leading-tight text-white/80';
+      sub.className = 'whitespace-nowrap text-[9.5px] font-medium leading-tight text-primary-ink/80';
       sub.textContent = item.subLabel;
       chip.append(sub);
     }

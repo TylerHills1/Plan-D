@@ -9,9 +9,9 @@ import { useLoad } from '../../lib/useLoad';
 import { Badge, ErrorText, SettingsRow, type BadgeTone } from '../../components/ui';
 
 const AVATAR_STYLES: Record<Role, string> = {
-  owner: 'bg-accent text-white',
-  admin: 'bg-terracotta text-white',
-  member: 'bg-[#6b7280] text-white',
+  owner: 'bg-primary text-primary-ink',
+  admin: 'bg-highlight text-primary-ink',
+  member: 'bg-[#6b7280] text-primary-ink',
 };
 
 const ROLE_TONES: Record<Role, BadgeTone> = {
@@ -21,9 +21,9 @@ const ROLE_TONES: Record<Role, BadgeTone> = {
 };
 
 const ICON_BUTTON =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-canvas hover:text-ink disabled:opacity-35';
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas hover:text-ink disabled:opacity-35';
 const DANGER_BUTTON =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-35';
+  'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-danger-soft hover:text-danger disabled:opacity-35';
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);

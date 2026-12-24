@@ -288,7 +288,7 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
               )}
               <div
                 className={`flex flex-col gap-2 ${
-                  trip.status !== 'completed' ? 'border-t border-line pt-4' : ''
+                  trip.status !== 'completed' ? 'border-t border-border pt-4' : ''
                 }`}
               >
                 <Button

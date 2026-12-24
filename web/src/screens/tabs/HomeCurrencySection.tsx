@@ -47,7 +47,7 @@ export function HomeCurrencySection({ explicitCurrency, effectiveCurrency, onCha
               value={explicitCurrency ?? ''}
               disabled={busy}
               onChange={(event) => void change(event.target.value)}
-              className="tnum max-w-[9.5rem] cursor-pointer appearance-none truncate rounded-lg bg-transparent py-1.5 pl-2 pr-6 text-right font-mono text-[13px] font-semibold text-muted outline-none transition hover:text-ink focus-visible:text-ink disabled:cursor-default disabled:opacity-50"
+              className="tnum max-w-[9.5rem] cursor-pointer appearance-none truncate rounded-lg bg-transparent py-1.5 pl-2 pr-6 text-right font-mono text-[13px] font-semibold text-ink-muted outline-none transition hover:text-ink focus-visible:text-ink disabled:cursor-default disabled:opacity-50"
             >
               <option value="">Default{effectiveCurrency ? ` (${effectiveCurrency})` : ''}</option>
               {currencies.map((code) => (
@@ -59,7 +59,7 @@ export function HomeCurrencySection({ explicitCurrency, effectiveCurrency, onCha
             <ChevronRight
               size={16}
               strokeWidth={1.75}
-              className="pointer-events-none absolute right-0 text-muted"
+              className="pointer-events-none absolute right-0 text-ink-muted"
               aria-hidden="true"
             />
           </span>

@@ -26,11 +26,11 @@ function PlacePicker({ label, placeholder, value, onPick, onClear }: PlacePicker
       <span className="text-[13px] font-semibold text-ink">{label}</span>
       <PlaceSearchBox placeholder={placeholder} onPick={onPick} inputRef={inputRef} />
       {value && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas/70 px-3.5 py-2">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-canvas/70 px-3.5 py-2">
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold text-ink">{value.name}</span>
             {showNativeName && (
-              <span className="block truncate text-xs text-muted">{nativeName}</span>
+              <span className="block truncate text-xs text-ink-muted">{nativeName}</span>
             )}
           </span>
           <span className="flex shrink-0 items-center gap-1">
@@ -162,7 +162,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
             {!startDate && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-muted"
+                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-ink-muted"
               >
                 Start date
               </span>
@@ -179,7 +179,7 @@ export function CreateTripSheet({ onClose }: { onClose: () => void }) {
             {!endDate && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-muted"
+                className="pointer-events-none absolute inset-x-3.5 bottom-0 flex h-11 items-center text-sm text-ink-muted"
               >
                 End date
               </span>

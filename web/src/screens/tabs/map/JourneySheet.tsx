@@ -37,7 +37,7 @@ const COLLAPSED_HEIGHT = 76;
 const PEEK_HEIGHT = 'clamp(210px, 32%, 288px)';
 const EXPANDED_HEIGHT = 'min(68%, 620px)';
 const SHEET_ROOT =
-  'absolute inset-x-0 bottom-0 z-30 mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-b-0 border-line bg-surface shadow-sheet';
+  'absolute inset-x-0 bottom-0 z-30 mx-auto flex w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-b-0 border-border bg-surface shadow-sheet';
 
 function snapBounds(parentHeight: number): { peek: number; expanded: number } {
   return {
@@ -223,18 +223,18 @@ export function JourneySheet({
           onClick={() => onSnapChange('expanded')}
           className="flex w-full items-center gap-3 px-5 pb-3.5 text-left"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-primary">
             <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[13px] font-bold tracking-[-0.015em] text-ink">Journey</span>
-            <span className="block truncate text-[11.5px] font-medium text-muted">
+            <span className="block truncate text-[11.5px] font-medium text-ink-muted">
               {destinations.length === 0
                 ? 'No stops yet'
                 : `${destinations.length} ${destinations.length === 1 ? 'stop' : 'stops'} · Tap to view journey`}
             </span>
           </span>
-          <ChevronUp size={18} strokeWidth={1.75} className="shrink-0 text-muted" aria-hidden="true" />
+          <ChevronUp size={18} strokeWidth={1.75} className="shrink-0 text-ink-muted" aria-hidden="true" />
         </button>
       </section>
     );
@@ -254,7 +254,7 @@ export function JourneySheet({
       <div className="flex shrink-0 items-center justify-between gap-3 px-5 pb-2.5 pt-0.5">
         <div className="flex min-w-0 items-center gap-2">
           <h2 className="text-[17px] font-bold tracking-[-0.02em] text-ink">Journey</h2>
-          <span className="rounded-full border border-line bg-canvas px-2 py-1 font-mono text-[10.5px] font-semibold leading-none tabular-nums text-muted">
+          <span className="rounded-full border border-border bg-canvas px-2 py-1 font-mono text-[10.5px] font-semibold leading-none tabular-nums text-ink-muted">
             {destinations.length} {destinations.length === 1 ? 'stop' : 'stops'}
           </span>
         </div>
@@ -262,7 +262,7 @@ export function JourneySheet({
           type="button"
           onClick={() => onSnapChange(snap === 'expanded' ? 'peek' : 'expanded')}
           aria-label={snap === 'expanded' ? 'Collapse journey sheet' : 'Expand journey sheet'}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-canvas hover:text-ink"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas hover:text-ink"
         >
           {snap === 'expanded' ? (
             <ChevronDown size={18} strokeWidth={1.75} />
@@ -281,14 +281,14 @@ export function JourneySheet({
       >
         {canManage &&
           (adding ? (
-            <div className="mb-3 rounded-2xl border border-line bg-canvas/70 p-3">
+            <div className="mb-3 rounded-2xl border border-border bg-canvas/70 p-3">
               <div className="mb-2.5 flex items-center justify-between gap-2">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">Add a stop</p>
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-ink-muted">Add a stop</p>
                 <button
                   type="button"
                   onClick={() => setAdding(false)}
                   aria-label="Cancel adding stop"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-ink-muted transition hover:bg-surface hover:text-ink"
                 >
                   <X size={16} strokeWidth={1.75} />
                 </button>
@@ -303,13 +303,13 @@ export function JourneySheet({
                 setAdding(true);
                 if (snap !== 'expanded') onSnapChange('expanded');
               }}
-              className="mb-3 flex min-h-12 w-full items-center gap-2.5 rounded-2xl border border-line bg-canvas/70 px-3.5 text-left text-sm font-semibold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] transition hover:border-ink/15 hover:bg-canvas disabled:opacity-50"
+              className="mb-3 flex min-h-12 w-full items-center gap-2.5 rounded-2xl border border-border bg-canvas/70 px-3.5 text-left text-sm font-semibold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] transition hover:border-ink/15 hover:bg-canvas disabled:opacity-50"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-ink">
                 <Plus size={15} strokeWidth={2} aria-hidden="true" />
               </span>
               <span className="flex-1">Add stop</span>
-              <Search size={15} strokeWidth={1.75} className="text-muted" aria-hidden="true" />
+              <Search size={15} strokeWidth={1.75} className="text-ink-muted" aria-hidden="true" />
             </button>
           ))}
 
@@ -325,16 +325,16 @@ export function JourneySheet({
         )}
 
         {dateOrder && destinations.length > 1 && (
-          <p className="mb-2.5 flex items-center gap-1.5 px-1 text-[11px] font-medium text-muted">
-            <CalendarDays size={12} strokeWidth={1.75} className="shrink-0 text-terracotta" aria-hidden="true" />
+          <p className="mb-2.5 flex items-center gap-1.5 px-1 text-[11px] font-medium text-ink-muted">
+            <CalendarDays size={12} strokeWidth={1.75} className="shrink-0 text-highlight" aria-hidden="true" />
             Journey order follows arrival dates.
           </p>
         )}
 
         {loading && destinations.length === 0 && (
           <div className="flex flex-col gap-2" aria-label="Loading stops">
-            <div className="h-[68px] animate-pulse rounded-[20px] border border-line bg-canvas/70 motion-reduce:animate-none" />
-            <div className="h-[68px] animate-pulse rounded-[20px] border border-line bg-canvas/50 motion-reduce:animate-none" />
+            <div className="h-[68px] animate-pulse rounded-[20px] border border-border bg-canvas/70 motion-reduce:animate-none" />
+            <div className="h-[68px] animate-pulse rounded-[20px] border border-border bg-canvas/50 motion-reduce:animate-none" />
           </div>
         )}
 

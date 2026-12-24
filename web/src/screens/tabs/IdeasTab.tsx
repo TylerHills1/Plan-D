@@ -16,7 +16,7 @@ interface IdeasTabProps {
 }
 
 const selectClass =
-  'min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-sm outline-none focus:border-accent';
+  'min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 text-sm outline-none focus:border-primary';
 
 export function IdeasTab({ tripId, role, threshold, homeCurrency }: IdeasTabProps) {
   const [status, setStatus] = useState<SuggestionStatus | ''>('');
@@ -72,9 +72,9 @@ export function IdeasTab({ tripId, role, threshold, homeCurrency }: IdeasTabProp
       </div>
 
       {suggestions.error && <ErrorText>{suggestions.error}</ErrorText>}
-      {suggestions.loading && !suggestions.data && <p className="text-sm text-muted">Loading ideas…</p>}
+      {suggestions.loading && !suggestions.data && <p className="text-sm text-ink-muted">Loading ideas…</p>}
       {suggestions.data?.length === 0 && (
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-ink-muted">
           No ideas here yet. Paste a link to something you’d like to do, stay at, or eat.
         </p>
       )}
@@ -87,15 +87,15 @@ export function IdeasTab({ tripId, role, threshold, homeCurrency }: IdeasTabProp
               <button
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className="flex w-full flex-col gap-2 rounded-2xl bg-surface p-4 text-left shadow-sm ring-1 ring-line transition hover:ring-accent"
+                className="flex w-full flex-col gap-2 rounded-2xl bg-surface p-4 text-left shadow-sm ring-1 ring-border transition hover:ring-primary"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="font-medium">{item.title}</span>
-                  <span className="shrink-0 rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink ring-1 ring-line">
+                  <span className="shrink-0 rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink ring-1 ring-border">
                     {STATUS_LABEL[item.status]}
                   </span>
                 </div>
-                <p className="text-sm text-muted">
+                <p className="text-sm text-ink-muted">
                   {[item.categoryName, place].filter(Boolean).join(' · ')}
                 </p>
                 {item.price && (
@@ -103,7 +103,7 @@ export function IdeasTab({ tripId, role, threshold, homeCurrency }: IdeasTabProp
                     <Money price={item.price} homeCurrency={homeCurrency} />
                   </p>
                 )}
-                <p className="text-xs text-muted">
+                <p className="text-xs text-ink-muted">
                   {item.tally.approvals} of {item.tally.required} approvals · {item.commentCount}{' '}
                   {item.commentCount === 1 ? 'comment' : 'comments'}
                 </p>

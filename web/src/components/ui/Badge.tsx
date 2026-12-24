@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 export type BadgeTone = 'neutral' | 'forest' | 'terracotta' | 'amber' | 'sky' | 'violet';
 
 const BADGE_TONES: Record<BadgeTone, string> = {
-  neutral: 'border-line bg-canvas text-muted',
-  forest: 'border-accent/15 bg-accent-soft text-accent',
-  terracotta: 'border-terracotta/20 bg-terracotta-soft text-terracotta-ink',
+  neutral: 'border-border bg-canvas text-ink-muted',
+  forest: 'border-primary/15 bg-surface-muted text-primary',
+  terracotta: 'border-highlight/20 bg-highlight/10 text-highlight',
   amber: 'border-[#b45309]/15 bg-[#fbf3e4] text-[#8a4b08]',
   sky: 'border-[#0369a1]/15 bg-[#eaf3f8] text-[#0c4a6e]',
   violet: 'border-[#6d28d9]/15 bg-[#f1edf9] text-[#4c1d95]',

@@ -30,9 +30,9 @@ export function JoinScreen({ token }: { token: string }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5">
       <header>
-        <p className="text-sm font-medium text-muted">You’re invited</p>
+        <p className="text-sm font-medium text-ink-muted">You’re invited</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">Join the trip</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           {session
             ? `You’ll join as ${session.displayName}. Your other trips stay as they are.`
             : 'Enter your name so the group knows who you are. No account needed.'}

@@ -65,7 +65,7 @@ export function PlaceSearchBox({ placeholder, onPick, inputRef, initialQuery = '
             event.preventDefault();
             void search();
           }}
-          className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-base outline-none focus:border-accent"
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 text-base outline-none focus:border-primary"
         />
         <Button
           type="button"
@@ -78,7 +78,7 @@ export function PlaceSearchBox({ placeholder, onPick, inputRef, initialQuery = '
       </div>
 
       {error && <ErrorText>{error}</ErrorText>}
-      {results && results.length === 0 && <p className="text-sm text-muted">No places found. Try another name.</p>}
+      {results && results.length === 0 && <p className="text-sm text-ink-muted">No places found. Try another name.</p>}
       {results && results.length > 0 && (
         <ul className="flex flex-col">
           {results.map((result) => (
@@ -91,9 +91,9 @@ export function PlaceSearchBox({ placeholder, onPick, inputRef, initialQuery = '
               >
                 <span className="font-medium">{placeLabel(result).primary}</span>
                 {placeLabel(result).secondary && (
-                  <span className="text-xs text-muted">{placeLabel(result).secondary}</span>
+                  <span className="text-xs text-ink-muted">{placeLabel(result).secondary}</span>
                 )}
-                <span className="line-clamp-2 text-xs text-muted">
+                <span className="line-clamp-2 text-xs text-ink-muted">
                   <span className="capitalize">{result.level}</span> · {result.displayName}
                 </span>
               </button>

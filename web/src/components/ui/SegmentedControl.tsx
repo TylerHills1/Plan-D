@@ -25,7 +25,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`inline-flex items-center rounded-full border border-line/80 bg-white/85 p-1 shadow-float backdrop-blur-xl ${className}`}
+      className={`inline-flex items-center rounded-full border border-border/80 bg-surface/85 p-1 shadow-float backdrop-blur-xl ${className}`}
     >
       {options.map((option) => {
         const active = option.id === value;
@@ -37,8 +37,8 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.id)}
             className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-xs font-bold tracking-[-0.005em] transition-colors ${
               active
-                ? 'bg-accent text-white shadow-[0_6px_14px_-8px_rgba(22,58,46,0.8)]'
-                : 'text-muted hover:text-ink'
+                ? 'bg-primary text-primary-ink shadow-[0_6px_14px_-8px_rgba(20,20,19,0.8)]'
+                : 'text-ink-muted hover:text-ink'
             }`}
           >
             {option.icon}

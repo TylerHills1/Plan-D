@@ -51,12 +51,12 @@ export function CalendarDayView({ range, events, index, day, onSelect, onAddToDa
               onClick={() => onSelect(date)}
               className={`flex w-12 shrink-0 flex-col items-center gap-1 rounded-2xl border px-1 py-2 transition ${
                 active
-                  ? 'border-accent bg-accent text-white shadow-[0_8px_18px_-10px_rgba(22,58,46,0.7)]'
-                  : 'border-line bg-surface text-ink hover:bg-ink/5'
+                  ? 'border-primary bg-primary text-primary-ink shadow-[0_8px_18px_-10px_rgba(20,20,19,0.7)]'
+                  : 'border-border bg-surface text-ink hover:bg-ink/5'
               }`}
             >
               <span
-                className={`text-[10px] font-semibold uppercase tracking-wide ${active ? 'text-white/75' : 'text-muted'}`}
+                className={`text-[10px] font-semibold uppercase tracking-wide ${active ? 'text-primary-ink/75' : 'text-ink-muted'}`}
               >
                 {formatWeekday(date)}
               </span>
@@ -91,9 +91,9 @@ export function CalendarDayView({ range, events, index, day, onSelect, onAddToDa
         ))}
 
         {agenda.entries.length === 0 ? (
-          <p className="text-sm text-muted">Nothing scheduled for this day.</p>
+          <p className="text-sm text-ink-muted">Nothing scheduled for this day.</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+          <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl bg-surface ring-1 ring-border">
             {agenda.entries.map((entry) => (
               <li key={entry.id} className="flex items-start gap-3 px-4 py-3">
                 <span className="w-12 shrink-0 pt-0.5 font-mono text-xs font-semibold tabular-nums text-ink/80">
@@ -107,7 +107,7 @@ export function CalendarDayView({ range, events, index, day, onSelect, onAddToDa
                   <p className="text-sm font-medium text-ink">
                     {entry.arrival ? `Arrives · ${entry.title}` : entry.title}
                   </p>
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-ink-muted">
                     {CATEGORY_LABEL[entry.category]}
                     {entry.place ? ` · ${entry.place}` : ''}
                   </p>

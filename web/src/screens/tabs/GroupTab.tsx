@@ -86,7 +86,7 @@ export function GroupTab({
 
       <div id="trip-settings" ref={settingsRef} className="flex scroll-mt-4 flex-col gap-4">
         <div>
-          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-terracotta-ink">Group & trip</p>
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-highlight">Group & trip</p>
           <h2 className="mt-1 text-xl font-bold tracking-[-0.025em] text-ink">Trip settings</h2>
         </div>
         <InfoTab trip={detail.trip} role={detail.me.role} onChanged={onChanged} />

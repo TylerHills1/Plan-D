@@ -45,7 +45,7 @@ export function BottomSheet({ title, onClose, children }: BottomSheetProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="sheet-panel-in relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-line bg-surface shadow-float outline-none sm:rounded-[28px]"
+        className="sheet-panel-in relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-border bg-surface shadow-float outline-none sm:rounded-[28px]"
       >
         <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-ink/15 sm:hidden" />
         <div className="flex shrink-0 items-center justify-between gap-3 px-5 pb-3 pt-3 sm:px-6 sm:pt-5">
@@ -56,7 +56,7 @@ export function BottomSheet({ title, onClose, children }: BottomSheetProps) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-canvas hover:text-ink"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:bg-canvas hover:text-ink"
           >
             <X size={18} strokeWidth={1.75} />
           </button>

@@ -14,7 +14,7 @@ export function ThresholdProgress({ tally, approvalRuleText }: ThresholdProgress
         <span className="font-medium">
           {tally.approvals} of {tally.required} approvals
         </span>
-        <span className="text-muted">
+        <span className="text-ink-muted">
           {tally.rejects} {tally.rejects === 1 ? 'reject' : 'rejects'}
         </span>
       </div>
@@ -24,11 +24,11 @@ export function ThresholdProgress({ tally, approvalRuleText }: ThresholdProgress
         aria-valuemin={0}
         aria-valuemax={tally.required}
         aria-valuenow={tally.approvals}
-        className="h-2 overflow-hidden rounded-full bg-canvas ring-1 ring-line"
+        className="h-2 overflow-hidden rounded-full bg-canvas ring-1 ring-border"
       >
-        <div className="h-full bg-accent transition-all" style={{ width: `${percent}%` }} />
+        <div className="h-full bg-primary transition-all" style={{ width: `${percent}%` }} />
       </div>
-      <p className="text-xs text-muted">Rule: {approvalRuleText} · {tally.eligible} people can vote</p>
+      <p className="text-xs text-ink-muted">Rule: {approvalRuleText} · {tally.eligible} people can vote</p>
     </div>
   );
 }

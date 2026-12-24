@@ -66,7 +66,7 @@ export function ItineraryTab({ tripId, role, startDate, endDate }: ItineraryTabP
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-bold tracking-[-0.025em] text-ink">Calendar</h2>
-          <p className="mt-0.5 text-xs text-muted">Bookings, stays and shared or private plans by day.</p>
+          <p className="mt-0.5 text-xs text-ink-muted">Bookings, stays and shared or private plans by day.</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button
@@ -90,7 +90,7 @@ export function ItineraryTab({ tripId, role, startDate, endDate }: ItineraryTabP
       {bookings.error && <ErrorText>{bookings.error}</ErrorText>}
       {error && <ErrorText>{error}</ErrorText>}
 
-      {itinerary.loading && !itinerary.data && <p className="text-sm text-muted">Loading plan…</p>}
+      {itinerary.loading && !itinerary.data && <p className="text-sm text-ink-muted">Loading plan…</p>}
 
       <ItineraryCalendar
         tripId={tripId}
@@ -101,7 +101,7 @@ export function ItineraryTab({ tripId, role, startDate, endDate }: ItineraryTabP
         onAddToDay={() => setSheet({ mode: 'create' })}
       />
       {!itinerary.loading && items.length === 0 && (
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-ink-muted">
           Nothing planned yet. Agree an idea or add a plan item with a day and time.
         </p>
       )}
@@ -112,7 +112,7 @@ export function ItineraryTab({ tripId, role, startDate, endDate }: ItineraryTabP
           const heading = destination ? placeOptionLabel(destination.place) : 'Other plans';
           return (
             <section key={group.destinationId ?? 'none'} className="flex flex-col gap-4">
-              <h3 className="text-sm font-semibold tracking-wide text-muted uppercase">{heading}</h3>
+              <h3 className="text-sm font-semibold tracking-wide text-ink-muted uppercase">{heading}</h3>
               {group.days.map((day) => (
                 <div key={day.dayDate ?? 'unscheduled'} className="flex flex-col gap-2">
                   <h4 className="text-sm font-medium">{formatDayHeading(day.dayDate)}</h4>
@@ -163,21 +163,21 @@ function ItineraryCard({
   const place = item.place ? placeLabel(item.place) : null;
 
   return (
-    <li className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line">
+    <li className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-border">
       <div className="flex items-start justify-between gap-3">
         <p className="font-medium">{item.title}</p>
         <span
           className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${
             item.visibility === 'private'
               ? 'bg-violet-50 text-violet-800 ring-violet-200'
-              : 'bg-accent-soft text-accent ring-accent/30'
+              : 'bg-surface-muted text-primary ring-primary/30'
           }`}
         >
           {item.visibility === 'private' ? 'Private' : 'Shared'}
         </span>
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="text-xs text-ink-muted">
         {ITINERARY_KIND_LABEL[item.kind]}
         {time ? ` · ${time}` : ''}
         {time && item.tz ? ` ${item.tz}` : ''}
@@ -186,7 +186,7 @@ function ItineraryCard({
       {place && (
         <p className="text-sm">
           {place.primary}
-          {place.secondary && <span className="block text-xs text-muted">{place.secondary}</span>}
+          {place.secondary && <span className="block text-xs text-ink-muted">{place.secondary}</span>}
         </p>
       )}
 
@@ -198,7 +198,7 @@ function ItineraryCard({
             href={item.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-accent"
+            className="text-sm font-medium text-primary"
           >
             Open link
           </a>

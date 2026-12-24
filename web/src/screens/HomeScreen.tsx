@@ -19,14 +19,14 @@ export function HomeScreen() {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-5 pt-10 pb-32">
       <header>
         <h1 className="text-3xl font-semibold tracking-tight">My trips</h1>
-        {session && <p className="mt-1 text-sm text-muted">Signed in as {session.displayName}</p>}
+        {session && <p className="mt-1 text-sm text-ink-muted">Signed in as {session.displayName}</p>}
       </header>
 
-      {trips.loading && <p className="text-sm text-muted">Loading trips…</p>}
+      {trips.loading && <p className="text-sm text-ink-muted">Loading trips…</p>}
       {trips.error && <ErrorText>{trips.error}</ErrorText>}
 
       {!trips.loading && !trips.error && list.length === 0 && (
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-ink-muted">
           {session
             ? 'No trips yet. Start one, then share the invite link with your group.'
             : 'Open an invite link from your group to join a trip, or start your own.'}
@@ -52,7 +52,7 @@ function TripGroup({ title, trips }: { title: string; trips: TripListItem[] }) {
   if (trips.length === 0) return null;
   return (
     <Section title={title}>
-      <ul className="flex flex-col divide-y divide-line">
+      <ul className="flex flex-col divide-y divide-border">
         {trips.map((trip) => (
           <li key={trip.id}>
             <button
@@ -61,7 +61,7 @@ function TripGroup({ title, trips }: { title: string; trips: TripListItem[] }) {
               className="flex w-full flex-col gap-1 py-3 text-left"
             >
               <span className="font-medium">{trip.title}</span>
-              <span className="text-sm text-muted">
+              <span className="text-sm text-ink-muted">
                 {ROLE_LABEL[trip.role]} · {STATUS_LABEL[trip.status]} · {formatDates(trip.startDate, trip.endDate)}
               </span>
             </button>

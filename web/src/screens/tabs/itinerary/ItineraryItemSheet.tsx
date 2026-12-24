@@ -91,7 +91,7 @@ export function ItineraryItemSheet({ tripId, role, destinations, item, onClose, 
     <Sheet title={item ? 'Edit plan item' : 'Add to plan'} onClose={onClose}>
       <form className="flex max-h-[75dvh] flex-col gap-4 overflow-y-auto pr-1" onSubmit={submit}>
         {item ? (
-          <p className="text-sm text-muted">
+          <p className="text-sm text-ink-muted">
             {item.visibility === 'shared' ? 'Shared plan item' : 'Private to you'}. Visibility cannot be changed later.
           </p>
         ) : canShare ? (
@@ -107,8 +107,8 @@ export function ItineraryItemSheet({ tripId, role, destinations, item, onClose, 
                   onClick={() => setVisibility(value)}
                   className={`min-h-11 rounded-xl px-3 text-sm font-medium ring-1 transition ${
                     visibility === value
-                      ? 'bg-accent text-white ring-accent'
-                      : 'bg-surface text-ink ring-line'
+                      ? 'bg-primary text-primary-ink ring-primary'
+                      : 'bg-surface text-ink ring-border'
                   }`}
                 >
                   {value === 'shared' ? 'Shared plan' : 'Private to me'}
@@ -117,7 +117,7 @@ export function ItineraryItemSheet({ tripId, role, destinations, item, onClose, 
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted">Only owners and admins can add to the shared plan, so this is private to you.</p>
+          <p className="text-sm text-ink-muted">Only owners and admins can add to the shared plan, so this is private to you.</p>
         )}
 
         <Select label="Type" value={kind} onChange={(event) => setKind(event.target.value as ItineraryKind)}>

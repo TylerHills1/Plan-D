@@ -23,7 +23,7 @@ export function PlacePicker({ label, value, onChange }: PlacePickerProps) {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm text-muted">{label}</p>
+          <p className="text-sm text-ink-muted">{label}</p>
           <p className="font-medium">{value ? placeOptionLabel(value) : 'Not set'}</p>
         </div>
         <div className="flex gap-1">

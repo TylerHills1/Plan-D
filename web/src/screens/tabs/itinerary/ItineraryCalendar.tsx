@@ -40,9 +40,9 @@ export function ItineraryCalendar({
 
   if (!range) {
     return (
-      <section className="flex flex-col gap-3 rounded-2xl bg-surface p-5 ring-1 ring-line">
+      <section className="flex flex-col gap-3 rounded-2xl bg-surface p-5 ring-1 ring-border">
         <p className="font-semibold text-ink">Set your trip dates</p>
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-ink-muted">
           Add a start and end date to see your trip on the calendar. Dated bookings and plan items will appear
           automatically.
         </p>

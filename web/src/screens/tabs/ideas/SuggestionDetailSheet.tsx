@@ -22,11 +22,11 @@ interface SuggestionDetailSheetProps {
 }
 
 const STATUS_CLASS: Record<SuggestionView['status'], string> = {
-  proposed: 'bg-canvas text-ink ring-line',
-  discussing: 'bg-accent-soft text-accent ring-accent/30',
-  approved: 'bg-accent text-white ring-accent',
+  proposed: 'bg-canvas text-ink ring-border',
+  discussing: 'bg-surface-muted text-primary ring-primary/30',
+  approved: 'bg-primary text-primary-ink ring-primary',
   rejected: 'bg-danger/10 text-danger ring-danger/30',
-  pre_agreed: 'bg-accent-soft text-accent ring-accent/30',
+  pre_agreed: 'bg-surface-muted text-primary ring-primary/30',
 };
 
 export function SuggestionDetailSheet({
@@ -94,7 +94,7 @@ export function SuggestionDetailSheet({
 
   return (
     <Sheet title={suggestion?.title ?? 'Idea'} onClose={onClose}>
-      {!suggestion && view.loading && <p className="text-sm text-muted">Loading…</p>}
+      {!suggestion && view.loading && <p className="text-sm text-ink-muted">Loading…</p>}
       {!suggestion && view.error && <ErrorText>{view.error}</ErrorText>}
 
       {suggestion && (
@@ -104,12 +104,12 @@ export function SuggestionDetailSheet({
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${STATUS_CLASS[suggestion.status]}`}>
                 {STATUS_LABEL[suggestion.status]}
               </span>
-              <span className="text-muted">
+              <span className="text-ink-muted">
                 {suggestion.categoryName}
                 {destinationName ? ` · ${placeOptionLabel(destinationName.place)}` : ''}
               </span>
             </div>
-            <p className="text-muted">
+            <p className="text-ink-muted">
               Suggested by {suggestion.contributor.displayName}
               {suggestion.price && (
                 <>
@@ -123,19 +123,19 @@ export function SuggestionDetailSheet({
                 href={suggestion.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="truncate font-medium text-accent"
+                className="truncate font-medium text-primary"
               >
                 Open link
               </a>
             )}
             {suggestion.description && <p className="whitespace-pre-wrap text-ink/90">{suggestion.description}</p>}
             {suggestion.decisionNote && (
-              <p className="rounded-xl bg-canvas p-3 text-muted">Note: {suggestion.decisionNote}</p>
+              <p className="rounded-xl bg-canvas p-3 text-ink-muted">Note: {suggestion.decisionNote}</p>
             )}
           </div>
 
           <section className="flex flex-col gap-3">
-            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Group vote</h3>
+            <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Group vote</h3>
             <ThresholdProgress tally={suggestion.tally} approvalRuleText={thresholdText(threshold.type, threshold.value)} />
 
             {isOpen(suggestion.status) ? (
@@ -144,7 +144,7 @@ export function SuggestionDetailSheet({
                 <VoteButton value="reject" current={suggestion.myVote} disabled={busy} onVote={(v) => run(() => api.castVote(tripId, suggestionId, v))} />
               </div>
             ) : (
-              <p className="text-sm text-muted">This idea is decided, so votes are locked. Comments are still open.</p>
+              <p className="text-sm text-ink-muted">This idea is decided, so votes are locked. Comments are still open.</p>
             )}
 
             {suggestion.votes.length > 0 && (
@@ -152,7 +152,7 @@ export function SuggestionDetailSheet({
                 {suggestion.votes.map((vote) => (
                   <li key={vote.userId} className="flex justify-between gap-3">
                     <span>{vote.displayName}</span>
-                    <span className="text-muted">{vote.vote === 'approve' ? 'Approved' : 'Rejected'}</span>
+                    <span className="text-ink-muted">{vote.vote === 'approve' ? 'Approved' : 'Rejected'}</span>
                   </li>
                 ))}
               </ul>
@@ -164,7 +164,7 @@ export function SuggestionDetailSheet({
               <Button variant="secondary" disabled={busy} onClick={() => run(() => api.preAgree(tripId, suggestionId))}>
                 Pre-agree
               </Button>
-              <p className="text-xs text-muted">Pre-agreeing skips the vote. Anyone on the trip can do this.</p>
+              <p className="text-xs text-ink-muted">Pre-agreeing skips the vote. Anyone on the trip can do this.</p>
             </section>
           )}
 
@@ -180,7 +180,7 @@ export function SuggestionDetailSheet({
 
           {isAgreedSuggestion(suggestion.status) && (
             <section className="flex flex-col gap-2">
-              <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Itinerary</h3>
+              <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Itinerary</h3>
               {canModerate && (
                 <Button disabled={busy} onClick={() => void addToItinerary('shared')}>
                   Add to shared plan
@@ -189,14 +189,14 @@ export function SuggestionDetailSheet({
               <Button variant="secondary" disabled={busy} onClick={() => void addToItinerary('private')}>
                 Add to my private plan
               </Button>
-              {planNote && <p className="text-sm text-muted">{planNote}</p>}
+              {planNote && <p className="text-sm text-ink-muted">{planNote}</p>}
             </section>
           )}
 
           {error && <ErrorText>{error}</ErrorText>}
 
           <section className="flex flex-col gap-3">
-            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Comments</h3>
+            <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">Comments</h3>
             <CommentsSection tripId={tripId} suggestionId={suggestionId} onPosted={() => { view.reload(); onChanged(); }} />
           </section>
         </div>

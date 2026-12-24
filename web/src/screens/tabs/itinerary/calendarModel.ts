@@ -21,7 +21,7 @@ export const CATEGORY_DOT: Record<CalendarCategory, string> = {
   flight: 'bg-sky-500',
   stay: 'bg-violet-500',
   transport: 'bg-amber-500',
-  activity: 'bg-accent',
+  activity: 'bg-primary',
 };
 
 const BOOKING_CATEGORY: Record<BookingType, CalendarCategory> = {

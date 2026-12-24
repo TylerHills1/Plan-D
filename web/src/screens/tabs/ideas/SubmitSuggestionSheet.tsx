@@ -16,7 +16,7 @@ interface SubmitSuggestionSheetProps {
 }
 
 const selectClass =
-  'min-h-11 rounded-xl border border-line bg-surface px-3 text-base outline-none focus:border-accent';
+  'min-h-11 rounded-xl border border-border bg-surface px-3 text-base outline-none focus:border-primary';
 
 function hostOf(link: string): string | null {
   try {
@@ -179,7 +179,7 @@ export function SubmitSuggestionSheet({
         <label className="flex flex-col gap-1.5 text-sm">
           <span className="font-medium">Notes (optional)</span>
           <textarea
-            className="min-h-20 rounded-xl border border-line bg-surface px-3 py-2 text-base outline-none focus:border-accent"
+            className="min-h-20 rounded-xl border border-border bg-surface px-3 py-2 text-base outline-none focus:border-primary"
             maxLength={4000}
             value={notes}
             onChange={(event) => setNotes(event.target.value)}

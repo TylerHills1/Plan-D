@@ -13,7 +13,7 @@ export function BottomNav({ tripId, activeTab }: { tripId: string; activeTab: Ta
   return (
     <nav
       aria-label="Trip sections"
-      className="safe-bottom relative z-40 shrink-0 border-t border-line/80 bg-white/90 backdrop-blur-xl"
+      className="safe-bottom relative z-40 shrink-0 border-t border-border/80 bg-surface/90 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-[60px] w-full max-w-lg items-stretch justify-around px-2">
         {NAV_ITEMS.map((item) => {
@@ -30,15 +30,15 @@ export function BottomNav({ tripId, activeTab }: { tripId: string; activeTab: Ta
               <span
                 className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
                   active
-                    ? 'bg-accent-soft text-accent'
-                    : 'text-muted group-hover:bg-ink/5 group-hover:text-ink'
+                    ? 'bg-surface-muted text-primary'
+                    : 'text-ink-muted group-hover:bg-ink/5 group-hover:text-ink'
                 }`}
               >
                 <Icon size={19} strokeWidth={active ? 2 : 1.75} aria-hidden="true" />
               </span>
               <span
                 className={`whitespace-nowrap text-[11px] font-semibold leading-none tracking-[-0.005em] ${
-                  active ? 'text-accent' : 'text-muted'
+                  active ? 'text-primary' : 'text-ink-muted'
                 }`}
               >
                 {item.label}
