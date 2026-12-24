@@ -21,7 +21,17 @@ import { FlightFields } from './FlightFields';
 import { FlightPasteBox } from './FlightPasteBox';
 import { VisibilityPicker } from './VisibilityPicker';
 
-const BOOKING_TYPES = Object.keys(BOOKING_TYPE_LABEL) as BookingType[];
+const BOOKING_TYPES: BookingType[] = ['flight', 'train', 'bus', 'stay', 'activity', 'restaurant', 'other'];
+
+const TITLE_PLACEHOLDER: Partial<Record<BookingType, string>> = {
+  flight: "e.g. John's flights",
+  train: 'e.g. Morning express train',
+  bus: 'e.g. Airport shuttle bus',
+  stay: 'e.g. City centre hotel',
+  activity: 'e.g. Go-karting',
+  restaurant: 'e.g. Friday group dinner',
+};
+const FALLBACK_TITLE_PLACEHOLDER = 'e.g. Travel insurance';
 
 /** Flights default to shared with everyone. Other bookings start private until the creator shares them. */
 function defaultVisibilityFor(type: BookingType): BookingVisibility {
@@ -66,6 +76,7 @@ export function BookingSheet({
   const [flightNumber, setFlightNumber] = useState(booking?.flightNumber ?? '');
   const [arrivalPlace, setArrivalPlace] = useState<PlaceView | null>(booking?.arrivalPlace ?? null);
   const isFlight = bookingType === 'flight';
+  const typeOptions = BOOKING_TYPES.includes(bookingType) ? BOOKING_TYPES : [...BOOKING_TYPES, bookingType];
   const [itineraryItemId, setItineraryItemId] = useState(booking?.itineraryItemId ?? '');
   const suggestionId = booking?.suggestionId ?? '';
   const [destinationId, setDestinationId] = useState(booking?.destinationId ?? '');
@@ -177,17 +188,18 @@ export function BookingSheet({
     }
   }
 
-  const titleFields = (
-    <>
-      <Field
-        label="Title (optional)"
-        placeholder="e.g. Check-in at Sakura Inn"
-        value={title}
-        maxLength={120}
-        onChange={(event) => setTitle(event.target.value)}
-      />
-      <Field label="Provider (optional)" value={provider} maxLength={120} onChange={(event) => setProvider(event.target.value)} />
-    </>
+  const titleInput = (
+    <Field
+      label="Title (optional)"
+      placeholder={TITLE_PLACEHOLDER[bookingType] ?? FALLBACK_TITLE_PLACEHOLDER}
+      value={title}
+      maxLength={120}
+      onChange={(event) => setTitle(event.target.value)}
+    />
+  );
+
+  const providerInput = (
+    <Field label="Provider (optional)" value={provider} maxLength={120} onChange={(event) => setProvider(event.target.value)} />
   );
 
   const dateFields = (
@@ -265,7 +277,7 @@ export function BookingSheet({
           value={bookingType}
           onChange={(event) => changeBookingType(event.target.value as BookingType)}
         >
-          {BOOKING_TYPES.map((value) => (
+          {typeOptions.map((value) => (
             <option key={value} value={value}>
               {BOOKING_TYPE_LABEL[value]}
             </option>
@@ -274,6 +286,7 @@ export function BookingSheet({
 
         {isFlight ? (
           <>
+            {titleInput}
             <FlightPasteBox onFill={applyConfirmation} />
             <Field
               label="Booking reference (PNR)"
@@ -293,11 +306,12 @@ export function BookingSheet({
             />
             {dateFields}
             {priceFields}
-            {titleFields}
+            {providerInput}
           </>
         ) : (
           <>
-            {titleFields}
+            {titleInput}
+            {providerInput}
             <Field
               label="Confirmation code (optional)"
               value={reference}
