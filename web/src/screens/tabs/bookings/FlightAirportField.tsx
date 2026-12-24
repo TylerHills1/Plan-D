@@ -1,24 +1,36 @@
 import { useState } from 'react';
 import { placeOptionLabel, type GeocodeResult, type PlaceView } from '@plan-d/shared';
-import { Button } from '../../../components/ui';
+import { Button, ErrorText } from '../../../components/ui';
 import { PlaceSearchBox } from '../../../components/PlaceSearchBox';
-import { savePlaceFromGeocode } from '../../../lib/places';
-
-export interface AirportHint {
-  iata: string;
-  query: string;
-}
+import { messageOf } from '../../../api/client';
+import { AIRPORTS } from '../../../lib/flights';
+import { savePlaceFromAirport, savePlaceFromGeocode } from '../../../lib/places';
 
 interface FlightAirportFieldProps {
   label: string;
   value: PlaceView | null;
   onChange: (place: PlaceView | null) => void;
-  hint?: AirportHint;
+  suggestedCode?: string;
 }
 
-/** Inline airport search. Picking a result sets the airport in one tap. */
-export function FlightAirportField({ label, value, onChange, hint }: FlightAirportFieldProps) {
-  const [seed, setSeed] = useState({ text: '', id: 0 });
+/** Airport picker. A suggested airport locks in with one tap. Search stays as the fallback. */
+export function FlightAirportField({ label, value, onChange, suggestedCode }: FlightAirportFieldProps) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const suggested = suggestedCode ? AIRPORTS[suggestedCode] : undefined;
+
+  async function useSuggested() {
+    if (!suggestedCode) return;
+    setBusy(true);
+    setError(null);
+    try {
+      onChange(await savePlaceFromAirport(suggestedCode));
+    } catch (err) {
+      setError(messageOf(err));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function pick(result: GeocodeResult) {
     onChange(await savePlaceFromGeocode(result));
@@ -32,7 +44,7 @@ export function FlightAirportField({ label, value, onChange, hint }: FlightAirpo
           <p className="break-words font-medium">{placeOptionLabel(value)}</p>
         </div>
         <Button variant="ghost" className="min-h-9 px-3" onClick={() => onChange(null)}>
-          Clear
+          Change
         </Button>
       </div>
     );
@@ -41,21 +53,18 @@ export function FlightAirportField({ label, value, onChange, hint }: FlightAirpo
   return (
     <div className="flex min-w-0 max-w-full flex-col gap-2 rounded-xl bg-canvas p-3">
       <p className="text-sm text-muted">{label}</p>
-      {hint && (
+      {suggestedCode && suggested && (
         <button
           type="button"
-          onClick={() => setSeed((current) => ({ text: hint.query, id: current.id + 1 }))}
-          className="self-start rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent ring-1 ring-accent/30"
+          disabled={busy}
+          onClick={() => void useSuggested()}
+          className="min-h-9 max-w-full self-start break-words rounded-full bg-accent-soft px-3 py-1 text-left text-xs font-medium text-accent ring-1 ring-accent/30 disabled:opacity-50"
         >
-          Suggested {hint.iata}: {hint.query}
+          {busy ? 'Locking in…' : `Use ${suggestedCode} · ${suggested.name}`}
         </button>
       )}
-      <PlaceSearchBox
-        key={seed.id}
-        initialQuery={seed.text}
-        placeholder={`Search ${label.toLowerCase()}`}
-        onPick={pick}
-      />
+      {error && <ErrorText>{error}</ErrorText>}
+      <PlaceSearchBox placeholder={`Search ${label.toLowerCase()}`} onPick={pick} />
     </div>
   );
 }

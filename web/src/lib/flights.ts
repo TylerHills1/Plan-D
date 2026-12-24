@@ -58,19 +58,28 @@ const ROUTE_HINTS: Record<string, RouteHint> = {
   NZ124: { from: 'AKL', to: 'MEL' },
 };
 
-/** Place search text for each hinted airport. */
-export const AIRPORT_SEARCH: Record<string, string> = {
-  AKL: 'Auckland Airport',
-  BNE: 'Brisbane Airport',
-  CNS: 'Cairns Airport',
-  HND: 'Haneda Airport',
-  KIX: 'Kansai International Airport',
-  LAX: 'Los Angeles International Airport',
-  MEL: 'Melbourne Airport',
-  NRT: 'Narita International Airport',
-  OOL: 'Gold Coast Airport',
-  SFO: 'San Francisco International Airport',
-  SYD: 'Sydney Airport',
+export interface AirportInfo {
+  name: string;
+  city: string;
+  /** ISO 3166-1 alpha-2. */
+  countryCode: string;
+  lat: number;
+  lng: number;
+}
+
+/** Airports for hinted routes. Used to lock in a place in one tap. */
+export const AIRPORTS: Record<string, AirportInfo> = {
+  AKL: { name: 'Auckland Airport', city: 'Auckland', countryCode: 'NZ', lat: -37.0082, lng: 174.785 },
+  BNE: { name: 'Brisbane Airport', city: 'Brisbane', countryCode: 'AU', lat: -27.3842, lng: 153.1175 },
+  CNS: { name: 'Cairns Airport', city: 'Cairns', countryCode: 'AU', lat: -16.8858, lng: 145.7552 },
+  HND: { name: 'Haneda Airport', city: 'Tokyo', countryCode: 'JP', lat: 35.5494, lng: 139.7798 },
+  KIX: { name: 'Kansai International Airport', city: 'Osaka', countryCode: 'JP', lat: 34.4347, lng: 135.244 },
+  LAX: { name: 'Los Angeles International Airport', city: 'Los Angeles', countryCode: 'US', lat: 33.9416, lng: -118.4085 },
+  MEL: { name: 'Melbourne Airport', city: 'Melbourne', countryCode: 'AU', lat: -37.6733, lng: 144.8433 },
+  NRT: { name: 'Narita International Airport', city: 'Tokyo', countryCode: 'JP', lat: 35.772, lng: 140.3929 },
+  OOL: { name: 'Gold Coast Airport', city: 'Gold Coast', countryCode: 'AU', lat: -28.1644, lng: 153.5047 },
+  SFO: { name: 'San Francisco International Airport', city: 'San Francisco', countryCode: 'US', lat: 37.6213, lng: -122.379 },
+  SYD: { name: 'Sydney Airport', city: 'Sydney', countryCode: 'AU', lat: -33.9461, lng: 151.1772 },
 };
 
 interface AirlineEntry {
