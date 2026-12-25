@@ -3,13 +3,16 @@ import { api } from '../api/endpoints';
 import { messageOf } from '../api/client';
 import { setSession, useSession } from '../lib/session';
 import { navigate } from '../lib/router';
+import { isStandalone } from '../lib/displayMode';
 import { Button, ErrorText, Field } from '../components/ui';
+import { HomeScreenTip } from '../components/HomeScreenTip';
 
 export function JoinScreen({ token }: { token: string }) {
   const session = useSession();
   const [displayName, setDisplayName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [joinedTripId, setJoinedTripId] = useState<string | null>(null);
 
   const canSubmit = !busy && (session !== null || displayName.trim().length > 0);
 
@@ -20,11 +23,29 @@ export function JoinScreen({ token }: { token: string }) {
     try {
       const res = await api.joinTrip(token, session ? undefined : displayName.trim());
       if (res.session) setSession(res.session);
-      navigate(`/trips/${res.trip.id}`);
+      if (isStandalone()) {
+        navigate(`/trips/${res.trip.id}`);
+        return;
+      }
+      setJoinedTripId(res.trip.id);
+      setBusy(false);
     } catch (err) {
       setError(messageOf(err));
       setBusy(false);
     }
+  }
+
+  if (joinedTripId) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5">
+        <header>
+          <p className="text-sm font-medium text-ink-muted">You’re in</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Trip joined</h1>
+        </header>
+        <HomeScreenTip token={token} />
+        <Button onClick={() => navigate(`/trips/${joinedTripId}`)}>Open trip</Button>
+      </main>
+    );
   }
 
   return (

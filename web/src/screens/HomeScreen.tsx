@@ -7,10 +7,12 @@ import { ROLE_LABEL, STATUS_LABEL, formatDates, groupTrips } from '../lib/trips'
 import { useLoad } from '../lib/useLoad';
 import { Button, ErrorText, Section } from '../components/ui';
 import { CreateTripSheet } from './CreateTripSheet';
+import { JoinLinkSheet } from './JoinLinkSheet';
 
 export function HomeScreen() {
   const session = useSession();
   const [creating, setCreating] = useState(false);
+  const [joining, setJoining] = useState(false);
   const trips = useLoad(() => (session ? api.listTrips() : Promise.resolve([])), session?.token ?? 'guest');
   const list = trips.data ?? [];
   const groups = groupTrips(list);
@@ -37,6 +39,10 @@ export function HomeScreen() {
       <TripGroup title="Active" trips={groups.active} />
       <TripGroup title="Completed" trips={groups.completed} />
 
+      <Button variant="ghost" onClick={() => setJoining(true)}>
+        Join with invite link
+      </Button>
+
       <div className="fixed inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-canvas via-canvas to-transparent px-5 pt-8 pb-6">
         <Button className="w-full max-w-md" onClick={() => setCreating(true)}>
           New trip
@@ -44,6 +50,7 @@ export function HomeScreen() {
       </div>
 
       {creating && <CreateTripSheet onClose={() => setCreating(false)} />}
+      {joining && <JoinLinkSheet onClose={() => setJoining(false)} />}
     </main>
   );
 }
