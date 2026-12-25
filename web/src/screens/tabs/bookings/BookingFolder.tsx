@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { BookingCategory } from '../../../lib/bookingCategories';
 import { PassStackProvider } from './PassStackContext';
+import { CATEGORY_THEME, PASS_HEADER_BASE } from './bookingCategoryTheme';
 
 interface BookingFolderProps {
   category: BookingCategory;
@@ -37,6 +38,12 @@ const ICONS: Record<BookingCategory, ReactNode> = {
   activities: (
     <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
   ),
+  food: (
+    <>
+      <path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9" />
+      <path d="M17 21V3c-2 1-3 3-3 6s1 4 3 4" />
+    </>
+  ),
   other: <path d="M4 4h16v6a2 2 0 0 0 0 4v6H4v-6a2 2 0 0 0 0-4z" />,
 };
 
@@ -55,22 +62,22 @@ export function BookingFolder({ category, label, count, children }: BookingFolde
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left"
+        className={`flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors ${PASS_HEADER_BASE} ${CATEGORY_THEME[category]}`}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
           <svg width="18" height="18" {...ICON_PROPS}>
             {ICONS[category]}
           </svg>
         </span>
         <span className="flex-1 font-semibold">{label}</span>
-        <span className="rounded-full bg-canvas px-2.5 py-0.5 text-xs font-semibold tabular-nums text-ink ring-1 ring-line">
+        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-white ring-1 ring-white/25">
           {count}
         </span>
         <svg
           width="16"
           height="16"
           {...ICON_PROPS}
-          className={`text-muted transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          className={`text-white/80 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
         >
           <path d="M6 9l6 6 6-6" />
         </svg>

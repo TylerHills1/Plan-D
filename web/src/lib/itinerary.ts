@@ -5,7 +5,7 @@ export { BOOKING_TYPE_LABEL } from '@plan-d/shared';
 export const ITINERARY_KIND_LABEL: Record<ItineraryKind, string> = {
   activity: 'Activity',
   transport: 'Transport',
-  stay: 'Stay',
+  stay: 'Accommodation',
   free_time: 'Free time',
   detour: 'Detour',
   arrival: 'Arrival',

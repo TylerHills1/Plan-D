@@ -5,7 +5,7 @@ import { messageOf } from '../../api/client';
 import { Button, ErrorText } from '../../components/ui';
 import { useLoad } from '../../lib/useLoad';
 import { flightInfo } from '../../lib/flights';
-import { groupByCategory } from '../../lib/bookingCategories';
+import { groupByCategory, type BookingCategory } from '../../lib/bookingCategories';
 import { BookingSheet } from './bookings/BookingSheet';
 import { BookingCard } from './bookings/BookingCard';
 import { BookingFolder } from './bookings/BookingFolder';
@@ -47,7 +47,7 @@ export function BookingsTab({ tripId, role, homeCurrency }: BookingsTabProps) {
     }
   }
 
-  function renderBooking(booking: BookingView, index: number, previous?: BookingView) {
+  function renderBooking(booking: BookingView, category: BookingCategory, index: number, previous?: BookingView) {
     const info = booking.bookingType === 'flight' && booking.flightNumber ? flightInfo(booking.flightNumber) : null;
     const onEdit = () => setSheet({ mode: 'edit', booking });
     const onDelete = () => void remove(booking);
@@ -56,6 +56,7 @@ export function BookingsTab({ tripId, role, homeCurrency }: BookingsTabProps) {
         <FlightPassCard
           key={booking.id}
           booking={booking}
+          category={category}
           info={info}
           homeCurrency={homeCurrency}
           busy={busyId === booking.id}
@@ -70,6 +71,7 @@ export function BookingsTab({ tripId, role, homeCurrency }: BookingsTabProps) {
       <BookingCard
         key={booking.id}
         booking={booking}
+        category={category}
         homeCurrency={homeCurrency}
         busy={busyId === booking.id}
         destination={destinationList.find((item) => item.id === booking.destinationId)}
@@ -104,7 +106,7 @@ export function BookingsTab({ tripId, role, homeCurrency }: BookingsTabProps) {
       <div className="flex flex-col gap-3">
         {groups.map((group) => (
           <BookingFolder key={group.category} category={group.category} label={group.label} count={group.items.length}>
-            {group.items.map((booking, index) => renderBooking(booking, index, group.items[index - 1]))}
+            {group.items.map((booking, index) => renderBooking(booking, group.category, index, group.items[index - 1]))}
           </BookingFolder>
         ))}
       </div>

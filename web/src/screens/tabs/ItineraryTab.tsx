@@ -66,7 +66,7 @@ export function ItineraryTab({ tripId, role, startDate, endDate }: ItineraryTabP
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-bold tracking-[-0.025em] text-ink">Calendar</h2>
-          <p className="mt-0.5 text-xs text-ink-muted">Bookings, stays and shared or private plans by day.</p>
+          <p className="mt-0.5 text-xs text-ink-muted">Bookings, accommodation and shared or private plans by day.</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button

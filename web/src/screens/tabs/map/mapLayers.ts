@@ -5,7 +5,7 @@ export type SharingLayer = 'shared' | 'private';
 
 export const CATEGORY_LAYERS: { id: CategoryLayer; label: string }[] = [
   { id: 'travel', label: 'Travel' },
-  { id: 'stays', label: 'Stays' },
+  { id: 'stays', label: 'Accommodation' },
   { id: 'activities', label: 'Activities' },
   { id: 'food', label: 'Food & Drink' },
   { id: 'ideas', label: 'Ideas' },

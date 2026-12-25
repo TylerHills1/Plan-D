@@ -7,12 +7,15 @@ import { Money } from '../../../components/Money';
 import { useLoad } from '../../../lib/useLoad';
 import { formatLocalDateTime } from '../../../lib/itinerary';
 import type { FlightInfo } from '../../../lib/flights';
+import type { BookingCategory } from '../../../lib/bookingCategories';
 import { BookingConfirmation } from './BookingConfirmation';
 import { FlightStatusPill } from './FlightStatusPill';
 import { usePassStack } from './PassStackContext';
+import { CATEGORY_THEME, PASS_HEADER_BASE } from './bookingCategoryTheme';
 
 interface FlightPassCardProps {
   booking: BookingView;
+  category: BookingCategory;
   info: FlightInfo;
   homeCurrency: string;
   busy: boolean;
@@ -34,9 +37,10 @@ function shortDate(isoDate: string): string {
   });
 }
 
-/** Wallet-style flight pass. The green header stays visible; the body expands on tap. */
+/** Wallet-style flight pass. The coloured header stays visible; the body expands on tap. */
 export function FlightPassCard({
   booking,
+  category,
   info,
   homeCurrency,
   busy,
@@ -83,7 +87,7 @@ export function FlightPassCard({
         type="button"
         aria-expanded={expanded}
         onClick={() => stack.toggle(booking.id)}
-        className="flex min-h-14 w-full items-start justify-between gap-3 rounded-t-2xl border-t border-white/20 bg-accent px-4 py-3 text-left text-white shadow-[0_-3px_6px_-2px_rgba(0,0,0,0.25)]"
+        className={`flex min-h-14 w-full items-start justify-between gap-3 rounded-t-2xl px-4 py-3 text-left shadow-[0_-3px_6px_-2px_rgba(0,0,0,0.25)] transition-colors ${PASS_HEADER_BASE} ${CATEGORY_THEME[category]}`}
       >
         <span className="min-w-0 flex-1">
           <span className="block text-base font-bold break-words">{title}</span>

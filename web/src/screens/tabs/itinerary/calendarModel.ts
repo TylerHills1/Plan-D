@@ -12,7 +12,7 @@ export const CALENDAR_CATEGORIES: CalendarCategory[] = ['flight', 'stay', 'trans
 
 export const CATEGORY_LABEL: Record<CalendarCategory, string> = {
   flight: 'Flights',
-  stay: 'Stays',
+  stay: 'Accommodation',
   transport: 'Transport',
   activity: 'Activities',
 };

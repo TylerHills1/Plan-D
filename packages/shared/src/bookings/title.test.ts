@@ -22,6 +22,6 @@ describe('bookingDisplayTitle', () => {
 
   it('collapses whitespace and ignores blank values', () => {
     expect(bookingDisplayTitle({ ...base, title: '   ', provider: '  Sakura \n  Inn  ' })).toBe('Sakura Inn');
-    expect(bookingDisplayTitle({ ...base, title: '  ' })).toBe('Stay');
+    expect(bookingDisplayTitle({ ...base, title: '  ' })).toBe('Accommodation');
   });
 });

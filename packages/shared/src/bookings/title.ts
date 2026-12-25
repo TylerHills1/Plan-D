@@ -4,7 +4,7 @@ export const BOOKING_TYPE_LABEL: Record<BookingType, string> = {
   flight: 'Flight',
   train: 'Train',
   bus: 'Bus',
-  stay: 'Stay',
+  stay: 'Accommodation',
   activity: 'Activity',
   restaurant: 'Restaurant',
   transfer: 'Transfer',

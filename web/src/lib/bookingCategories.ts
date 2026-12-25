@@ -1,14 +1,15 @@
 import type { BookingType } from '@plan-d/shared';
 
-export type BookingCategory = 'flights' | 'stays' | 'transport' | 'activities' | 'other';
+export type BookingCategory = 'flights' | 'stays' | 'transport' | 'activities' | 'food' | 'other';
 
-export const CATEGORY_ORDER: BookingCategory[] = ['flights', 'stays', 'transport', 'activities', 'other'];
+export const CATEGORY_ORDER: BookingCategory[] = ['flights', 'stays', 'transport', 'activities', 'food', 'other'];
 
 export const CATEGORY_LABEL: Record<BookingCategory, string> = {
   flights: 'Flights',
-  stays: 'Stays',
-  transport: 'Transport',
+  stays: 'Accommodation',
+  transport: 'Transportation',
   activities: 'Activities',
+  food: 'Food & Drink',
   other: 'Other',
 };
 
@@ -19,7 +20,7 @@ const CATEGORY_BY_TYPE: Record<BookingType, BookingCategory> = {
   bus: 'transport',
   transfer: 'transport',
   activity: 'activities',
-  restaurant: 'activities',
+  restaurant: 'food',
   other: 'other',
 };
 
