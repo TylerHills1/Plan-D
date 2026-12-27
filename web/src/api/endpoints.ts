@@ -22,6 +22,9 @@ import type {
   MyTravel,
   PlaceLevel,
   PlaceView,
+  PushConfigResponse,
+  PushStatusResponse,
+  PushSubscribeInput,
   RatesResponse,
   Role,
   SuggestionListResponse,
@@ -224,4 +227,15 @@ export const api = {
 
   flightStatus: (flight: string, date: string) =>
     request<FlightStatusView>(`/flights/status?flight=${encodeURIComponent(flight)}&date=${date}`),
+
+  getPushConfig: (tripId: string) => request<PushConfigResponse>(`/trips/${tripId}/push/config`),
+
+  getPushStatus: (tripId: string, endpoint: string) =>
+    request<PushStatusResponse>(`/trips/${tripId}/push/status?endpoint=${encodeURIComponent(endpoint)}`),
+
+  subscribePush: (tripId: string, body: PushSubscribeInput) =>
+    request<PushStatusResponse>(`/trips/${tripId}/push/subscription`, { method: 'POST', body }),
+
+  unsubscribePush: (tripId: string, endpoint: string) =>
+    request<PushStatusResponse>(`/trips/${tripId}/push/subscription`, { method: 'DELETE', body: { endpoint } }),
 };

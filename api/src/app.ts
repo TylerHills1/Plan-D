@@ -16,6 +16,7 @@ import { geocodeRoutes } from './routes/geocode';
 import { inviteRoutes } from './routes/invites';
 import { memberRoutes } from './routes/members';
 import { placeRoutes } from './routes/places';
+import { pushRoutes } from './routes/push';
 import { suggestionRoutes } from './routes/suggestions';
 import { tripRoutes } from './routes/trips';
 
@@ -49,6 +50,7 @@ app.route('/api/v1', bookingRoutes);
 app.route('/api/v1', accountRoutes);
 app.route('/api/v1', rateRoutes);
 app.route('/api/v1', flightRoutes);
+app.route('/api/v1', pushRoutes);
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } } satisfies ApiErrorBody, 404));
 

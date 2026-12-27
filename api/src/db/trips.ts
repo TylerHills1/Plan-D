@@ -88,6 +88,7 @@ export function deleteTripRowsStatements(db: D1Database, tripId: string): D1Prep
     'suggestions',
     'destinations',
     'trip_invites',
+    'push_subscriptions',
     'trip_members',
   ];
   return [

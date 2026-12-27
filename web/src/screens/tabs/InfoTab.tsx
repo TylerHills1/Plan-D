@@ -9,6 +9,7 @@ import { CalendarDays, Check, Shield, ShieldCheck, UserRound } from 'lucide-reac
 import { api } from '../../api/endpoints';
 import { messageOf } from '../../api/client';
 import { navigate } from '../../lib/router';
+import { PushNotificationsRow } from '../../components/PushNotificationsRow';
 import { ROLE_LABEL, STATUS_LABEL, formatDates, thresholdText } from '../../lib/trips';
 import {
   Button,
@@ -134,6 +135,10 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
             valueTitle={thresholdText(trip.threshold.type, trip.threshold.value)}
           />
         )}
+      </SettingsGroup>
+
+      <SettingsGroup title="Preferences">
+        <PushNotificationsRow tripId={trip.id} />
       </SettingsGroup>
 
       {canManage && (

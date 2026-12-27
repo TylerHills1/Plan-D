@@ -11,3 +11,4 @@ export * from './itinerary';
 export * from './bookings';
 export * from './account';
 export * from './flights';
+export * from './push';

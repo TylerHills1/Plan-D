@@ -16,6 +16,7 @@ import { requireSession, requireTripMember } from '../auth/middleware';
 import { ApiError } from '../lib/errors';
 import { readJson, validated } from '../lib/validate';
 import { createSuggestion, deleteSuggestion, listSuggestions, updateSuggestion, viewFor } from '../services/suggestions';
+import { notifySuggestionAdded } from '../services/notifications';
 import { addComment, castVote, listComments, preAgree } from '../services/voting';
 
 export const suggestionRoutes = new Hono<AppEnv>();
@@ -34,6 +35,7 @@ suggestionRoutes.post(base, requireSession, requireTripMember, async (c) => {
   if (!can(actor, 'suggestion.create')) throw new ApiError(403, 'forbidden', 'Not allowed to suggest');
   const body = validated(parseInput(createSuggestionSchema, await readJson(c.req.raw)));
   const created = await createSuggestion(c.env.DB, actor, body);
+  c.executionCtx.waitUntil(notifySuggestionAdded(c.env, actor, created.id));
   return c.json(created, 201);
 });
 

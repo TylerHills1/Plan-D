@@ -22,6 +22,7 @@ import {
   updateDestinationDatesStatement,
 } from '../db/destinations';
 import { findPlace } from '../db/places';
+import { notifyDestinationAdded } from '../services/notifications';
 import { ApiError } from '../lib/errors';
 import { ulid } from '../lib/ids';
 import { nowIso } from '../lib/time';
@@ -73,6 +74,7 @@ destinationRoutes.post('/trips/:tripId/destinations', requireSession, requireTri
 
   const created = await findDestination(c.env.DB, actor.tripId, id);
   if (!created) throw new ApiError(404, 'not_found', 'Destination not found');
+  c.executionCtx.waitUntil(notifyDestinationAdded(c.env, actor, id));
   return c.json(toDestinationView(created), 201);
 });
 

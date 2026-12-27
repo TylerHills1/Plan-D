@@ -11,6 +11,7 @@ import { requireSession, requireTripMember } from '../auth/middleware';
 import { ApiError } from '../lib/errors';
 import { readJson, validated } from '../lib/validate';
 import { createBooking, deleteBooking, listBookings, updateBooking } from '../services/bookings';
+import { notifyBookingAdded } from '../services/notifications';
 import {
   readBookingAttachment,
   removeBookingAttachment,
@@ -37,6 +38,7 @@ bookingRoutes.get('/trips/:tripId/bookings', requireSession, requireTripMember, 
 bookingRoutes.post('/trips/:tripId/bookings', requireSession, requireTripMember, async (c) => {
   const body = validated(parseInput(createBookingSchema, await readJson(c.req.raw)));
   const booking = await createBooking(c.env.DB, c.get('actor'), body);
+  c.executionCtx.waitUntil(notifyBookingAdded(c.env, c.get('actor'), booking.id));
   return c.json(booking, 201);
 });
 
