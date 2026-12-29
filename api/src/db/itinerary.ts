@@ -1,11 +1,13 @@
 import type { ItineraryKind, Visibility } from '@plan-d/shared';
 import type { JoinedPlaceColumns } from './mappers';
+import type { CreatorColumns } from './creator';
 
-export interface ItineraryRow extends JoinedPlaceColumns {
+export interface ItineraryRow extends JoinedPlaceColumns, CreatorColumns {
   id: string;
   trip_id: string;
   visibility: Visibility;
   owner_id: string | null;
+  created_by: string | null;
   kind: ItineraryKind;
   title: string;
   destination_id: string | null;
@@ -27,6 +29,7 @@ export interface ItineraryWrite {
   trip_id: string;
   visibility: Visibility;
   owner_id: string | null;
+  created_by: string | null;
   kind: ItineraryKind;
   title: string;
   destination_id: string | null;
@@ -42,14 +45,18 @@ export interface ItineraryWrite {
   updated_at: string;
 }
 
-const SELECT_ITEM = `SELECT i.id, i.trip_id, i.visibility, i.owner_id, i.kind, i.title, i.destination_id,
+const SELECT_ITEM = `SELECT i.id, i.trip_id, i.visibility, i.owner_id, i.created_by, i.kind, i.title, i.destination_id,
     i.place_id, i.suggestion_id, i.day_date, i.start_time, i.end_time, i.tz, i.notes, i.source_url,
     i.created_at, i.updated_at,
     pl.id AS pl_id, pl.level AS pl_level, pl.name AS pl_name, pl.local_name AS pl_local_name,
     pl.country_code AS pl_country_code, pl.lat AS pl_lat, pl.lng AS pl_lng, pl.bbox AS pl_bbox,
-    pl.address AS pl_address
+    pl.address AS pl_address,
+    i.created_by AS creator_id, cu.display_name AS creator_name,
+    (cm.user_id IS NULL OR cm.removed_at IS NOT NULL) AS creator_former
   FROM itinerary_items i
-  LEFT JOIN places pl ON pl.id = i.place_id`;
+  LEFT JOIN places pl ON pl.id = i.place_id
+  LEFT JOIN users cu ON cu.id = i.created_by
+  LEFT JOIN trip_members cm ON cm.trip_id = i.trip_id AND cm.user_id = i.created_by`;
 
 /**
  * Privacy filter, applied in SQL on every read and write lookup.
@@ -94,15 +101,16 @@ export function findItineraryRow(
 export function insertItineraryStatement(db: D1Database, row: ItineraryWrite): D1PreparedStatement {
   return db
     .prepare(
-      `INSERT INTO itinerary_items (id, trip_id, visibility, owner_id, kind, title, destination_id, place_id,
+      `INSERT INTO itinerary_items (id, trip_id, visibility, owner_id, created_by, kind, title, destination_id, place_id,
          suggestion_id, day_date, start_time, end_time, tz, notes, source_url, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       row.id,
       row.trip_id,
       row.visibility,
       row.owner_id,
+      row.created_by,
       row.kind,
       row.title,
       row.destination_id,

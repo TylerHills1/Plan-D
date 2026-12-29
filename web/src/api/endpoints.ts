@@ -1,5 +1,6 @@
 import type {
   AccountView,
+  AdminVerifyResponse,
   Bbox,
   BookingListResponse,
   BookingView,
@@ -25,6 +26,7 @@ import type {
   PushConfigResponse,
   PushStatusResponse,
   PushSubscribeInput,
+  PushTestResponse,
   RatesResponse,
   Role,
   SuggestionListResponse,
@@ -238,4 +240,10 @@ export const api = {
 
   unsubscribePush: (tripId: string, endpoint: string) =>
     request<PushStatusResponse>(`/trips/${tripId}/push/subscription`, { method: 'DELETE', body: { endpoint } }),
+
+  verifyAdminSecret: (secret: string) =>
+    request<AdminVerifyResponse>('/admin/verify', { method: 'POST', headers: { 'X-Admin-Secret': secret } }),
+
+  sendTestPush: (tripId: string) =>
+    request<PushTestResponse>(`/trips/${tripId}/push/test`, { method: 'POST' }),
 };

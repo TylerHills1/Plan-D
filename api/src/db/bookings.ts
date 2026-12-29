@@ -1,5 +1,6 @@
 import type { BookingType, BookingVisibility } from '@plan-d/shared';
 import type { JoinedPlaceColumns } from './mappers';
+import type { CreatorColumns } from './creator';
 
 /** Arrival airport columns selected from a second LEFT JOIN as ap_*. All null when the row has none. */
 export interface ArrivalPlaceColumns {
@@ -14,7 +15,7 @@ export interface ArrivalPlaceColumns {
   ap_address: string | null;
 }
 
-export interface BookingRow extends JoinedPlaceColumns, ArrivalPlaceColumns {
+export interface BookingRow extends JoinedPlaceColumns, ArrivalPlaceColumns, CreatorColumns {
   id: string;
   trip_id: string;
   visibility: BookingVisibility;
@@ -56,6 +57,7 @@ export type BookingWrite = Omit<
   BookingRow,
   | keyof JoinedPlaceColumns
   | keyof ArrivalPlaceColumns
+  | keyof CreatorColumns
   | 'suggestion_title'
   | 'item_title'
   | 'attachment_key'
@@ -76,10 +78,14 @@ const SELECT_BOOKING = `SELECT b.id, b.trip_id, b.visibility, b.owner_id, b.shar
     pl.address AS pl_address,
     ap.id AS ap_id, ap.level AS ap_level, ap.name AS ap_name, ap.local_name AS ap_local_name,
     ap.country_code AS ap_country_code, ap.lat AS ap_lat, ap.lng AS ap_lng, ap.bbox AS ap_bbox,
-    ap.address AS ap_address
+    ap.address AS ap_address,
+    b.owner_id AS creator_id, cu.display_name AS creator_name,
+    (cm.user_id IS NULL OR cm.removed_at IS NOT NULL) AS creator_former
   FROM bookings b
   LEFT JOIN places pl ON pl.id = b.place_id
-  LEFT JOIN places ap ON ap.id = b.arrival_place_id`;
+  LEFT JOIN places ap ON ap.id = b.arrival_place_id
+  LEFT JOIN users cu ON cu.id = b.owner_id
+  LEFT JOIN trip_members cm ON cm.trip_id = b.trip_id AND cm.user_id = b.owner_id`;
 
 /**
  * A booking is visible to its creator, to everyone for shared_all, and to listed members for

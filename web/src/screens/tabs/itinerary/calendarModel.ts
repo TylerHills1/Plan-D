@@ -56,6 +56,7 @@ export interface CalendarEvent {
   startTime: string | null;
   endTime: string | null;
   place: string | null;
+  addedByName: string | null;
 }
 
 export interface CalendarRange {
@@ -75,6 +76,7 @@ export interface AgendaEntry {
   title: string;
   category: CalendarCategory;
   place: string | null;
+  addedByName: string | null;
   arrival: boolean;
 }
 
@@ -139,6 +141,7 @@ export function buildCalendarEvents(bookings: BookingView[], items: ItineraryIte
       startTime: timeOf(booking.startsAt),
       endTime: timeOf(booking.endsAt),
       place: booking.place ? placeLabel(booking.place).primary : null,
+      addedByName: booking.addedByName,
     });
   }
 
@@ -154,6 +157,7 @@ export function buildCalendarEvents(bookings: BookingView[], items: ItineraryIte
       startTime: item.startTime,
       endTime: item.endTime,
       place: item.place ? placeLabel(item.place).primary : null,
+      addedByName: item.addedByName,
     });
   }
 
@@ -209,7 +213,12 @@ export function agendaFor(day: string, events: CalendarEvent[]): DayAgenda {
 
   for (const event of events) {
     if (event.category === 'stay') continue;
-    const base = { category: event.category, title: event.title, place: event.place };
+    const base = {
+      category: event.category,
+      title: event.title,
+      place: event.place,
+      addedByName: event.addedByName,
+    };
     if (event.from === day) {
       entries.push({ ...base, id: `${event.id}:from`, time: event.startTime, arrival: false });
     }

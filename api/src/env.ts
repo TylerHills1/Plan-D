@@ -15,11 +15,16 @@ export interface Env {
   VAPID_PRIVATE_KEY?: string;
   /** Contact for push services, as mailto: or https:. */
   VAPID_SUBJECT?: string;
+  /** Owner-only diagnostics secret. Set with `wrangler secret put ADMIN_SECRET`. Unset disables admin routes. */
+  ADMIN_SECRET?: string;
 }
+
+/** Actor plus the admin flag. `revealFormerNames` is set only when a valid X-Admin-Secret is sent. */
+export type ViewerActor = Actor & { revealFormerNames?: boolean };
 
 export interface AppVariables {
   userId: string;
-  actor: Actor;
+  actor: ViewerActor;
 }
 
 export type AppEnv = { Bindings: Env; Variables: AppVariables };

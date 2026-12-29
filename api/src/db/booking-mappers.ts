@@ -1,5 +1,7 @@
-import { bookingDisplayTitle, can, type Actor, type BookingView } from '@plan-d/shared';
+import { bookingDisplayTitle, can, type BookingView } from '@plan-d/shared';
+import type { ViewerActor } from '../env';
 import type { BookingRow } from './bookings';
+import { toAddedByName } from './creator';
 import { toJoinedPlace } from './mappers';
 
 export function parseMemberIds(json: string | null): string[] {
@@ -7,13 +9,14 @@ export function parseMemberIds(json: string | null): string[] {
   return JSON.parse(json) as string[];
 }
 
-export function toBookingView(row: BookingRow, actor: Actor): BookingView {
+export function toBookingView(row: BookingRow, actor: ViewerActor): BookingView {
   return {
     id: row.id,
     tripId: row.trip_id,
     visibility: row.visibility,
     sharedMemberIds: parseMemberIds(row.shared_member_ids),
     ownerId: row.owner_id,
+    addedByName: toAddedByName(row, actor.revealFormerNames ?? false),
     canEditVisibility: row.owner_id === actor.userId,
     bookingType: row.booking_type,
     title: row.title,

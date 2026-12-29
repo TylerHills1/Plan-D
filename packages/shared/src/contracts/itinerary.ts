@@ -20,6 +20,8 @@ export interface ItineraryItemView {
   tz: string | null;
   notes: string | null;
   sourceUrl: string | null;
+  /** Creator's display name. Null for legacy shared items with no recorded creator. "Former Member" when they left the trip. */
+  addedByName: string | null;
   /** Computed on the server with the same rules as the write path. */
   canEdit: boolean;
   createdAt: string;

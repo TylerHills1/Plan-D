@@ -29,6 +29,7 @@ export * from './contracts/geocode';
 export * from './contracts/itinerary';
 export * from './contracts/bookings';
 export * from './contracts/push';
+export * from './contracts/admin';
 export * from './contracts/account';
 export * from './contracts/flights';
 export * from './flights/number';

@@ -8,6 +8,7 @@ import {
 } from '@plan-d/shared';
 import type { AppEnv } from '../env';
 import { requireSession, requireTripMember } from '../auth/middleware';
+import { adminViewer } from '../auth/adminViewer';
 import { ApiError } from '../lib/errors';
 import { readJson, validated } from '../lib/validate';
 import { createBooking, deleteBooking, listBookings, updateBooking } from '../services/bookings';
@@ -30,19 +31,19 @@ function attachmentDisposition(name: string): string {
 }
 
 /** Shared bookings plus the actor's own private bookings. The filter is applied in SQL. */
-bookingRoutes.get('/trips/:tripId/bookings', requireSession, requireTripMember, async (c) => {
+bookingRoutes.get('/trips/:tripId/bookings', requireSession, requireTripMember, adminViewer, async (c) => {
   const bookings = await listBookings(c.env.DB, c.get('actor'));
   return c.json({ bookings } satisfies BookingListResponse);
 });
 
-bookingRoutes.post('/trips/:tripId/bookings', requireSession, requireTripMember, async (c) => {
+bookingRoutes.post('/trips/:tripId/bookings', requireSession, requireTripMember, adminViewer, async (c) => {
   const body = validated(parseInput(createBookingSchema, await readJson(c.req.raw)));
   const booking = await createBooking(c.env.DB, c.get('actor'), body);
   c.executionCtx.waitUntil(notifyBookingAdded(c.env, c.get('actor'), booking.id));
   return c.json(booking, 201);
 });
 
-bookingRoutes.patch('/trips/:tripId/bookings/:id', requireSession, requireTripMember, async (c) => {
+bookingRoutes.patch('/trips/:tripId/bookings/:id', requireSession, requireTripMember, adminViewer, async (c) => {
   const body = validated(parseInput(updateBookingSchema, await readJson(c.req.raw)));
   const booking = await updateBooking(c.env.DB, c.get('actor'), c.req.param('id') ?? '', body);
   return c.json(booking);
@@ -54,7 +55,7 @@ bookingRoutes.delete('/trips/:tripId/bookings/:id', requireSession, requireTripM
   return c.json({ id, removed: true });
 });
 
-bookingRoutes.post('/trips/:tripId/bookings/:bookingId/attachment', requireSession, requireTripMember, async (c) => {
+bookingRoutes.post('/trips/:tripId/bookings/:bookingId/attachment', requireSession, requireTripMember, adminViewer, async (c) => {
   const length = Number(c.req.header('Content-Length') ?? 0);
   if (length > BOOKING_ATTACHMENT_MAX_BYTES + MULTIPART_OVERHEAD_BYTES) {
     throw new ApiError(413, 'attachment_too_large', 'Files must be 5 MB or smaller');
@@ -86,7 +87,7 @@ bookingRoutes.get('/trips/:tripId/bookings/:bookingId/attachment', requireSessio
   });
 });
 
-bookingRoutes.delete('/trips/:tripId/bookings/:bookingId/attachment', requireSession, requireTripMember, async (c) => {
+bookingRoutes.delete('/trips/:tripId/bookings/:bookingId/attachment', requireSession, requireTripMember, adminViewer, async (c) => {
   const booking = await removeBookingAttachment(
     c.env.DB,
     c.env.BOOKING_FILES,

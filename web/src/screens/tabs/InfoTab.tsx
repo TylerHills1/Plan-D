@@ -10,6 +10,9 @@ import { api } from '../../api/endpoints';
 import { messageOf } from '../../api/client';
 import { navigate } from '../../lib/router';
 import { PushNotificationsRow } from '../../components/PushNotificationsRow';
+import { DevPanel } from '../../components/DevPanel';
+import { VersionFooter } from '../../components/VersionFooter';
+import { useDevMode } from '../../lib/devMode';
 import { ROLE_LABEL, STATUS_LABEL, formatDates, thresholdText } from '../../lib/trips';
 import {
   Button,
@@ -43,6 +46,7 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
   const [endDate, setEndDate] = useState(trip.endDate ?? '');
   const [thresholdType, setThresholdType] = useState<ThresholdType>(trip.threshold.type);
   const [thresholdValue, setThresholdValue] = useState(String(trip.threshold.value ?? 2));
+  const devUnlocked = useDevMode();
 
   const canManage = role === 'owner' || role === 'admin';
   const dateOrderError = tripDateOrderError(startDate || null, endDate || null);
@@ -295,6 +299,10 @@ export function InfoTab({ trip, role, onChanged }: InfoTabProps) {
           </CollapsibleSettingsRow>
         </SettingsGroup>
       )}
+
+      {devUnlocked && <DevPanel tripId={trip.id} />}
+
+      <VersionFooter />
     </div>
   );
 }

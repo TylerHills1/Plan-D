@@ -1,4 +1,7 @@
+import { env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
+import { app } from '../src/app';
+import type { Env } from '../src/env';
 import { call, setupTrip } from './helpers';
 
 const endpoint = 'https://fcm.googleapis.com/fcm/send/device-a';
@@ -8,10 +11,27 @@ function pushPath(tripId: string, suffix: string): string {
   return `/api/v1/trips/${tripId}/push/${suffix}`;
 }
 
+/** wrangler.toml may hold a live key, so the VAPID value is set explicitly per test. */
+async function readConfig(tripId: string, token: string, publicKey: string | undefined) {
+  const testEnv = Object.assign(Object.create(env), { VAPID_PUBLIC_KEY: publicKey }) as Env;
+  const res = await app.fetch(
+    new Request(`http://localhost${pushPath(tripId, 'config')}`, { headers: { Authorization: `Bearer ${token}` } }),
+    testEnv,
+  );
+  return { status: res.status, json: await res.json() };
+}
+
 describe('push subscriptions', () => {
-  it('reports no public key while VAPID is unconfigured', async () => {
+  it('reports the configured VAPID public key', async () => {
     const trip = await setupTrip();
-    const res = await call(pushPath(trip.tripId, 'config'), { token: trip.member.token });
+    const res = await readConfig(trip.tripId, trip.member.token, 'BTestVapidPublicKey');
+    expect(res.status).toBe(200);
+    expect(res.json).toEqual({ publicKey: 'BTestVapidPublicKey' });
+  });
+
+  it('reports no public key while VAPID is unset', async () => {
+    const trip = await setupTrip();
+    const res = await readConfig(trip.tripId, trip.member.token, undefined);
     expect(res.status).toBe(200);
     expect(res.json).toEqual({ publicKey: null });
   });

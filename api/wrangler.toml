@@ -8,7 +8,7 @@ APP_ORIGIN = "https://plan-d.pages.dev"
 GEOCODE_USER_AGENT = "plan-d/0.1 (contact: Tylerhills101@gmail.com)"
 # Web Push. Paste the public key from `npx --yes web-push generate-vapid-keys`. Leave empty to disable push.
 # The private key is a secret: `npx wrangler secret put VAPID_PRIVATE_KEY`.
-VAPID_PUBLIC_KEY = ""
+VAPID_PUBLIC_KEY = "BBsm5C350Q28LWGl7W3ZGlN4cj3t6VMPtqcK9vLMDSxenlY3uoTSQnXLhwh5MiuoEhTVY4KeooyiZB1Hzl2eA-0"
 VAPID_SUBJECT = "mailto:notifications@plan-d.pages.dev"
 
 [[d1_databases]]

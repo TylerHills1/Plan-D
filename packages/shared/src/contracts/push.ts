@@ -16,6 +16,17 @@ export interface PushSubscribeInput {
   };
 }
 
+/** Exact delivery result from the push service for one of the caller's devices. */
+export interface PushTestResult {
+  endpointOrigin: string;
+  /** HTTP status returned by the push service. 201 is success. */
+  status: number;
+}
+
+export interface PushTestResponse {
+  results: PushTestResult[];
+}
+
 /** Body sent to the service worker for each push. Opened on tap. */
 export interface PushPayload {
   title: string;

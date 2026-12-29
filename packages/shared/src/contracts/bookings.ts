@@ -40,6 +40,8 @@ export interface BookingView {
   /** Original file name of the attached .pdf or .eml, or null. Fetch the file from the attachment endpoint. */
   attachmentName: string | null;
   attachmentMime: string | null;
+  /** Creator's display name. "Former Member" when they left the trip. */
+  addedByName: string | null;
   canEdit: boolean;
   createdAt: string;
   updatedAt: string;

@@ -9,6 +9,7 @@ import {
 import { MapPinned, Plus } from 'lucide-react';
 import { api } from '../../api/endpoints';
 import { messageOf } from '../../api/client';
+import { AddedBy } from '../../components/AddedBy';
 import { Button, ErrorText } from '../../components/ui';
 import { navigate } from '../../lib/router';
 import { useLoad } from '../../lib/useLoad';
@@ -191,6 +192,8 @@ function ItineraryCard({
       )}
 
       {item.notes && <p className="whitespace-pre-wrap text-sm text-ink/85">{item.notes}</p>}
+
+      <AddedBy name={item.addedByName} />
 
       <div className="flex flex-wrap items-center gap-3">
         {item.sourceUrl && (

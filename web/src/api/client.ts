@@ -1,5 +1,6 @@
 import type { ApiErrorBody } from '@plan-d/shared';
 import { getSession, setSession } from '../lib/session';
+import { getDevSecret } from '../lib/devSecret';
 
 const GENERIC_ERROR = 'Something went wrong. Try again.';
 const UNREACHABLE_ERROR = "Can't reach PLAN-D right now. Check your connection and try again.";
@@ -20,11 +21,17 @@ export class ApiError extends Error {
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   body?: unknown;
+  /** Extra headers, applied after the defaults. Used to verify a candidate admin secret. */
+  headers?: Record<string, string>;
 }
 
 function authHeaders(): Record<string, string> {
   const session = getSession();
-  return session ? { Authorization: `Bearer ${session.token}` } : {};
+  const adminSecret = getDevSecret();
+  return {
+    ...(session ? { Authorization: `Bearer ${session.token}` } : {}),
+    ...(adminSecret ? { 'X-Admin-Secret': adminSecret } : {}),
+  };
 }
 
 async function send(url: string, method: string, headers: Record<string, string>, body: BodyInit | undefined): Promise<Response> {
@@ -44,7 +51,7 @@ async function failure(res: Response, method: string, url: string): Promise<neve
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const headers: Record<string, string> = authHeaders();
+  const headers: Record<string, string> = { ...authHeaders(), ...options.headers };
   const isForm = options.body instanceof FormData;
   if (options.body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { BedDouble, Plus } from 'lucide-react';
+import { AddedBy } from '../../../components/AddedBy';
 import { Button } from '../../../components/ui';
 import { formatDayHeading } from '../../../lib/itinerary';
 import {
@@ -86,6 +87,7 @@ export function CalendarDayView({ range, events, index, day, onSelect, onAddToDa
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-violet-900">{stay.title}</p>
               <p className="text-xs text-violet-800/80">Staying · until {formatDayHeading(stay.to)}</p>
+              <AddedBy name={stay.addedByName} className="text-violet-800/70" />
             </div>
           </div>
         ))}
@@ -111,6 +113,7 @@ export function CalendarDayView({ range, events, index, day, onSelect, onAddToDa
                     {CATEGORY_LABEL[entry.category]}
                     {entry.place ? ` · ${entry.place}` : ''}
                   </p>
+                  <AddedBy name={entry.addedByName} />
                 </div>
               </li>
             ))}

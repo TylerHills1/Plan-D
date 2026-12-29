@@ -6,11 +6,13 @@ import {
   pushUnsubscribeSchema,
   type PushConfigResponse,
   type PushStatusResponse,
+  type PushTestResponse,
 } from '@plan-d/shared';
 import type { AppEnv } from '../env';
 import { requireSession, requireTripMember } from '../auth/middleware';
+import { requireAdminSecret } from '../lib/adminSecret';
 import { readJson, validated } from '../lib/validate';
-import { isDeviceSubscribed, subscribeDevice, unsubscribeDevice } from '../services/push';
+import { isDeviceSubscribed, sendTestPush, subscribeDevice, unsubscribeDevice } from '../services/push';
 
 export const pushRoutes = new Hono<AppEnv>();
 
@@ -36,4 +38,9 @@ pushRoutes.delete(`${base}/subscription`, requireSession, requireTripMember, asy
   const body = validated(parseInput(pushUnsubscribeSchema, await readJson(c.req.raw)));
   await unsubscribeDevice(c.env.DB, c.get('actor'), body.endpoint);
   return c.json({ subscribed: false } satisfies PushStatusResponse);
+});
+
+pushRoutes.post(`${base}/test`, requireSession, requireTripMember, async (c) => {
+  await requireAdminSecret(c.env, c.req.header('X-Admin-Secret'));
+  return c.json(await sendTestPush(c.env, c.get('actor')) satisfies PushTestResponse);
 });

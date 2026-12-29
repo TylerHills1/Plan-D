@@ -48,6 +48,18 @@ export function deletePushSubscriptionByIdStatement(db: D1Database, id: string):
   return db.prepare('DELETE FROM push_subscriptions WHERE id = ?').bind(id);
 }
 
+export function listMemberPushSubscriptions(
+  db: D1Database,
+  tripId: string,
+  memberId: string,
+): Promise<PushSubscriptionRow[]> {
+  return db
+    .prepare('SELECT * FROM push_subscriptions WHERE trip_id = ? AND member_id = ?')
+    .bind(tripId, memberId)
+    .all<PushSubscriptionRow>()
+    .then((result) => result.results);
+}
+
 export function listTripPushSubscriptions(db: D1Database, tripId: string): Promise<PushSubscriptionRow[]> {
   return db
     .prepare('SELECT * FROM push_subscriptions WHERE trip_id = ?')

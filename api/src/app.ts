@@ -6,6 +6,7 @@ import type { AppEnv } from './env';
 import { ApiError } from './lib/errors';
 import { isAllowedOrigin } from './lib/cors';
 import { accountRoutes } from './routes/account';
+import { adminRoutes } from './routes/admin';
 import { bookingRoutes } from './routes/bookings';
 import { categoryRoutes } from './routes/categories';
 import { itineraryRoutes } from './routes/itinerary';
@@ -27,7 +28,7 @@ app.use(
   cors({
     origin: (origin, c) => (isAllowedOrigin(origin, c.env.APP_ORIGIN) ? origin : undefined),
     allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowHeaders: ['Content-Type', 'Authorization'],
+    allowHeaders: ['Content-Type', 'Authorization', 'X-Admin-Secret'],
     maxAge: 600,
   }),
 );
@@ -51,6 +52,7 @@ app.route('/api/v1', accountRoutes);
 app.route('/api/v1', rateRoutes);
 app.route('/api/v1', flightRoutes);
 app.route('/api/v1', pushRoutes);
+app.route('/api/v1', adminRoutes);
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Route not found' } } satisfies ApiErrorBody, 404));
 
